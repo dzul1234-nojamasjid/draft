@@ -52,7 +52,6 @@
     .border-slate-200, .border-slate-300, .border-slate-100 { border-color: var(--border-main) !important; }
     .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600 { color: var(--text-primary) !important; }
     .text-slate-500, .text-slate-400 { color: var(--text-secondary) !important; }
-    .bg-slate-900 { background-color: var(--header-bg) !important; }
     .text-white { color: #fff !important; }
     .bg-emerald-600, .bg-emerald-700 { background-color: var(--accent-green) !important; color: #0b1120 !important; }
     .bg-emerald-50 { background-color: var(--accent-green-bg) !important; }
@@ -75,11 +74,10 @@
     .border-amber-200 { border-color: #fbbf24 !important; }
     .text-amber-800 { color: #fcd34d !important; }
     input, select, textarea { background-color: var(--bg-input) !important; color: var(--text-primary) !important; border-color: var(--border-main) !important; }
-    input::placeholder { color: var(--text-secondary) !important; }
+    input::placeholder, textarea::placeholder { color: var(--text-secondary) !important; }
     select option { background-color: var(--bg-card); }
     thead tr { background-color: var(--bg-input) !important; }
     tbody tr:hover { background-color: rgba(255,255,255,0.04) !important; }
-    .bg-slate-950\/75 { background-color: rgba(0,0,0,0.7) !important; }
     .tap-btn { transition: all 0.15s ease-in-out; user-select: none; }
     .tap-btn:active { transform: scale(0.97); }
 
@@ -161,12 +159,10 @@
         <button onclick="cancelEditMode()" class="px-3 py-1 bg-white text-indigo-700 rounded-lg text-xs font-bold hover:bg-indigo-50 cursor-pointer">Cancel Edit</button>
       </div>
 
-      <!-- ================================================================ -->
-      <!-- MODIFIED: SHARE / OPEN APP QR CARD (new)                          -->
-      <!-- ================================================================ -->
+      <!-- SHARE / OPEN APP QR CARD -->
       <section id="share-qr-card" class="bg-white rounded-2xl shadow-sm border p-5" style="border-color: var(--border-main);">
         <div class="flex flex-col sm:flex-row items-center gap-5">
-          <div class="bg-white p-3 rounded-xl border shadow-xs shrink-0" style="border-color: var(--border-main);">
+          <div class="bg-white p-3 rounded-xl border shadow-xs shrink-0" style="border-color: var(--border-main); background-color: #ffffff !important;">
             <div id="share-qr-code" class="w-32 h-32 flex items-center justify-center"></div>
           </div>
           <div class="flex-1 min-w-0 text-center sm:text-left">
@@ -221,9 +217,9 @@
             </select>
 
             <div class="mt-4 p-3.5 rounded-xl flex items-center gap-4" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
-              <div class="bg-white p-2 rounded-xl border shadow-xs shrink-0 flex flex-col items-center" style="border-color: var(--border-main); background-color: #fff;">
+              <div class="p-2 rounded-xl border shadow-xs shrink-0 flex flex-col items-center" style="border-color: var(--border-main); background-color: #ffffff !important;">
                 <div id="room-qr-code" class="w-20 h-20 flex items-center justify-center"></div>
-                <span id="qr-sticker-label" class="mt-1 text-[10px] font-extrabold text-slate-800 tracking-tight">#2:1</span>
+                <span id="qr-sticker-label" class="mt-1 text-[10px] font-extrabold text-slate-900 tracking-tight" style="color: #0f172a !important;">#2:1</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Locked Scan Timestamp</p>
@@ -231,7 +227,6 @@
                 <p class="text-[11px] mt-1" style="color: var(--text-secondary);">Format: <code class="px-1 rounded" style="background-color: var(--bg-page);">dd mmm yyyy, hh:mm am/pm</code></p>
               </div>
             </div>
-            <!-- MODIFIED: room sticker URL preview -->
             <p class="mt-2 text-[10px] font-mono break-all" style="color: var(--text-secondary);">Sticker URL: <span id="room-url-preview">--</span></p>
           </div>
 
@@ -367,9 +362,7 @@
         </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- MODIFIED: COMMENT SECTION with member dropdown                   -->
-      <!-- ================================================================ -->
+      <!-- COMMENT SECTION WITH MEMBER DROPDOWN -->
       <section id="comment-section" class="bg-white rounded-2xl shadow-sm border p-5" style="border-color: var(--border-main);">
         <div class="flex items-center gap-2 mb-3">
           <svg class="w-5 h-5" style="color: var(--accent-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" /></svg>
@@ -380,7 +373,6 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           <div>
             <label for="comment-name" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Your Name</label>
-            <!-- MODIFIED: dropdown of operation members -->
             <select id="comment-name" class="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);">
               <option value="">— Select your name —</option>
               <option value="Fikri">Fikri</option>
@@ -424,21 +416,22 @@
       </section>
     </main>
 
+    <!-- FOOTER (Tech stack hidden) -->
     <footer class="bg-white border-t py-4 px-4 text-center text-xs" style="border-color: var(--border-main); color: var(--text-secondary); background-color: var(--bg-card) !important;">
       <p>Crafted by dzul art • Draft Prototype for Operation Members Review</p>
-      <p class="mt-1">Proposed Stack: GitHub + Cloudflare Pages + Supabase ($0/mo Free Tier Architecture)</p>
+      <p class="mt-1">Managed Cloud Architecture • $0/mo Operational Cost Design</p>
     </footer>
   </div>
 
   <div id="print-sheet" class="hidden"></div>
 
-  <!-- BLUEPRINT MODAL (unchanged content, same as before) -->
+  <!-- BLUEPRINT MODAL (Tech stack hidden — focused on operations & sign-off) -->
   <div id="blueprint-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border overflow-hidden" style="border-color: var(--border-main); background-color: var(--bg-card);">
       <div class="px-5 py-4 flex items-center justify-between shrink-0" style="background-color: var(--header-bg); color: var(--text-primary);">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider" style="color: #fbbf24;">Management Review Document</span>
-          <h2 class="text-lg font-extrabold">Project Proposal &amp; Technical Blueprint</h2>
+          <h2 class="text-lg font-extrabold">Project Proposal &amp; Operational Blueprint</h2>
         </div>
         <button onclick="toggleBlueprintModal(false)" class="p-2 rounded-lg cursor-pointer" style="background-color: var(--bg-input); color: var(--text-secondary);">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -447,14 +440,14 @@
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm leading-relaxed" style="color: var(--text-primary);">
         <div class="p-4 rounded-xl" style="background-color: rgba(251,191,36,0.12); border: 1px solid var(--border-main);">
           <p class="font-bold" style="color: #fcd34d;">Purpose of This Interactive Prototype:</p>
-          <p class="text-xs mt-1" style="color: var(--text-primary);">Before connecting the live cloud database and printing physical QR stickers across Levels 1–4, operation members can test this working model and confirm the <strong>5 key operational decisions</strong> at the bottom of this brief.</p>
+          <p class="text-xs mt-1" style="color: var(--text-primary);">Before activating the live system and printing physical QR stickers across Levels 1–4, operation members can test this working model and confirm the <strong>5 key operational decisions</strong> at the bottom of this brief.</p>
         </div>
         <div>
-          <h3 class="text-base font-extrabold mb-1.5" style="color: var(--text-primary);">1. Zero-Cost Cloud Architecture</h3>
+          <h3 class="text-base font-extrabold mb-1.5" style="color: var(--text-primary);">1. Zero-Cost Operational Design</h3>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm" style="color: var(--text-secondary);">
-            <li><strong style="color: var(--text-primary);">Frontend Hosting:</strong> GitHub + Cloudflare Pages ($0/month, fast mobile loading, mandatory HTTPS for phone QR camera access).</li>
-            <li><strong style="color: var(--text-primary);">Cloud Database:</strong> Supabase PostgreSQL ($0/month free tier holds 500MB of text logs — enough for several years of daily AM/PM records).</li>
-            <li><strong style="color: var(--text-primary);">Smart Zero-Storage Photo Strategy:</strong> Uploading 70+ high-res phone photos daily would fill free storage within a week. Instead, staff post Before/After photos into the existing team chat group and tick <em>"Share Photo Before / After: Yes"</em> in the app — keeping hosting costs permanently at $0.</li>
+            <li><strong style="color: var(--text-primary);">Mobile-Ready Web Access:</strong> Works directly on any smartphone browser with secure HTTPS camera support—no app store installation required ($0/month hosting).</li>
+            <li><strong style="color: var(--text-primary);">Centralized Record Storage:</strong> Stores years of daily AM/PM shift inspection logs, room schedules, and audit records at zero ongoing subscription cost.</li>
+            <li><strong style="color: var(--text-primary);">Smart Photo Verification Workflow:</strong> Instead of bloating system storage with 70+ daily photos, staff post Before/After photos into the existing team chat group and tick <em>"Share Photo Before / After: Yes"</em> in the checklist.</li>
           </ul>
         </div>
         <div>
@@ -480,8 +473,8 @@
               </thead>
               <tbody class="divide-y" style="border-color: var(--border-main); color: var(--text-secondary);">
                 <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">1. Review &amp; Sign-Off</td><td class="p-2.5">Review prototype &amp; confirm the 5 decisions below</td><td class="p-2.5 font-semibold">Before Build</td></tr>
-                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">2. Database &amp; Security</td><td class="p-2.5">Supabase tables + OPS/ADMIN permissions setup</td><td class="p-2.5 font-semibold">OFF Day / Evening 1–2</td></tr>
-                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">3. Live QR Scanner &amp; App</td><td class="p-2.5">Mobile camera QR scanner, auto-timestamping, CRUD logic</td><td class="p-2.5 font-semibold">OFF Days / Evenings 3–6</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">2. Core System &amp; Security</td><td class="p-2.5">Central record storage + OPS/ADMIN role lock setup</td><td class="p-2.5 font-semibold">OFF Day / Evening 1–2</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">3. Live QR Scanner &amp; Workflow</td><td class="p-2.5">Mobile camera QR scanner, auto-timestamping, record controls</td><td class="p-2.5 font-semibold">OFF Days / Evenings 3–6</td></tr>
                 <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">4. Print 1-Page &amp; CSV</td><td class="p-2.5">A4 single-page print layout + filtered CSV downloads</td><td class="p-2.5 font-semibold">OFF Day / Evening 7–8</td></tr>
                 <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">5. Field Rollout (L1–L4)</td><td class="p-2.5">Print 18 QR stickers, test iOS/Android cameras &amp; Wi-Fi</td><td class="p-2.5 font-semibold">OFF Days / Evenings 9–10</td></tr>
               </tbody>
@@ -538,10 +531,7 @@
 
   <script>
     // ================= CONSTANTS =================
-    // MODIFIED: live app URL used for share QR + room sticker QRs
     const APP_BASE_URL = 'https://dzul1234-nojamasjid.github.io/draft/';
-
-    const OPERATION_MEMBERS = ['Fikri','Riduan','Rafi','Mohmad','Takzim','Aishah','Ammar','Syawal','Aqil','Bakhtiar','dzul'];
 
     const CLASSROOM_ITEMS = [
       { id: 'tidy', label: 'Tidy' },
@@ -586,17 +576,19 @@
       document.documentElement.setAttribute('data-theme', currentTheme);
       document.getElementById('theme-icon').textContent = currentTheme === 'blue' ? '🔵' : '🟢';
       document.getElementById('theme-label').textContent = currentTheme === 'blue' ? 'Blue' : 'Green';
-      localStorage.setItem('facility_theme', currentTheme);
+      try { localStorage.setItem('facility_theme', currentTheme); } catch(e) {}
       showToast(`Switched to ${currentTheme.toUpperCase()} mode`, 'info');
     }
     (function restoreTheme() {
-      const saved = localStorage.getItem('facility_theme');
-      if (saved === 'green') {
-        currentTheme = 'green';
-        document.documentElement.setAttribute('data-theme', 'green');
-        document.getElementById('theme-icon').textContent = '🟢';
-        document.getElementById('theme-label').textContent = 'Green';
-      }
+      try {
+        const saved = localStorage.getItem('facility_theme');
+        if (saved === 'green') {
+          currentTheme = 'green';
+          document.documentElement.setAttribute('data-theme', 'green');
+          document.getElementById('theme-icon').textContent = '🟢';
+          document.getElementById('theme-label').textContent = 'Green';
+        }
+      } catch(e) {}
     })();
 
     // ================= TIMESTAMP =================
@@ -643,7 +635,6 @@
       const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
       document.getElementById('day-select').value = days[new Date().getDay()];
 
-      // MODIFIED: read ?room= param from URL (from scanned room sticker)
       const params = new URLSearchParams(window.location.search);
       const roomParam = params.get('room');
       if (roomParam) {
@@ -666,7 +657,6 @@
       renderShareQr();
     });
 
-    // MODIFIED: build share QR + room QR URLs
     function renderShareQr() {
       const container = document.getElementById('share-qr-code');
       container.innerHTML = '';
@@ -709,7 +699,6 @@
       simulateQrScan(true);
     }
 
-    // MODIFIED: room QR now encodes live URL with ?room= param
     function simulateQrScan(silent = false) {
       const locationVal = document.getElementById('location-select').value;
       lockedTimestamp = formatCustomTimestamp(new Date());

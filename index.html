@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Facility & Classroom Operations Checklist — Prototype</title>
+  <title>Facility &amp; Classroom Operations Checklist — Prototype</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Inter -->
@@ -14,160 +14,192 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
+    /* ========== THEME TOKENS (DARK BLUE & DARK GREEN) ========== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-input: #1e293b;
+      --border-main: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-bg: rgba(56, 189, 248, 0.12);
+      --accent-green: #34d399;
+      --accent-green-bg: rgba(52, 211, 153, 0.12);
+      --header-bg: #0f172a;
+      --header-border: #1e293b;
+      --btn-primary: #0ea5e9;
+      --btn-primary-hover: #0284c7;
+      --toast-bg: #0f172a;
+    }
+
+    html[data-theme="green"] {
+      --bg-page: #061a12;
+      --bg-card: #0b241a;
+      --bg-input: #143a2b;
+      --border-main: #2a5a44;
+      --text-primary: #e6f7ec;
+      --text-secondary: #7db99a;
+      --accent-blue: #6ee7b7;
+      --accent-blue-bg: rgba(110, 231, 183, 0.12);
+      --accent-green: #6ee7b7;
+      --accent-green-bg: rgba(110, 231, 183, 0.16);
+      --header-bg: #062318;
+      --header-border: #1a4a33;
+      --btn-primary: #10b981;
+      --btn-primary-hover: #059669;
+      --toast-bg: #062318;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
     }
 
-    /* Custom smooth transitions */
-    .tap-btn {
-      transition: all 0.15s ease-in-out;
-      user-select: none;
-    }
-    .tap-btn:active {
-      transform: scale(0.97);
-    }
+    /* ========== COMPONENT OVERRIDES FOR DARK THEMES ========== */
+    .bg-white { background-color: var(--bg-card) !important; }
+    .bg-slate-50, .bg-slate-100 { background-color: var(--bg-input) !important; }
+    .bg-slate-800, .bg-slate-900 { background-color: var(--header-bg) !important; }
+    .border-slate-200, .border-slate-300, .border-slate-100 { border-color: var(--border-main) !important; }
+    .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-600 { color: var(--text-primary) !important; }
+    .text-slate-500, .text-slate-400 { color: var(--text-secondary) !important; }
+    .bg-slate-900 { background-color: var(--header-bg) !important; }
+    .text-white { color: #fff !important; }
 
-    /* =====================================================================
-       DEDICATED 1-PAGE A4 PRINT / PDF ENGINE
-       Ensures any inspection report or shift summary scales cleanly onto 1 page
-       ===================================================================== */
+    /* Accent replacements */
+    .bg-emerald-600, .bg-emerald-700 { background-color: var(--accent-green) !important; color: #0b1120 !important; }
+    .bg-emerald-50 { background-color: var(--accent-green-bg) !important; }
+    .border-emerald-200 { border-color: var(--accent-green) !important; }
+    .text-emerald-700 { color: var(--accent-green) !important; }
+
+    .bg-sky-600 { background-color: var(--btn-primary) !important; color: #0b1120 !important; }
+    .bg-sky-50 { background-color: var(--accent-blue-bg) !important; }
+    .border-sky-200 { border-color: var(--accent-blue) !important; }
+    .text-sky-700 { color: var(--accent-blue) !important; }
+
+    .bg-indigo-600 { background-color: #818cf8 !important; color: #0b1120 !important; }
+    .bg-indigo-50 { background-color: rgba(129, 140, 248, 0.12) !important; }
+    .border-indigo-200 { border-color: #818cf8 !important; }
+    .text-indigo-700 { color: #a5b4fc !important; }
+
+    .bg-red-600, .bg-rose-600 { background-color: #f87171 !important; color: #0b1120 !important; }
+    .bg-red-50 { background-color: rgba(248, 113, 113, 0.12) !important; }
+    .border-red-200 { border-color: #f87171 !important; }
+    .text-red-700 { color: #fca5a5 !important; }
+
+    .bg-amber-500 { background-color: #fbbf24 !important; color: #0b1120 !important; }
+    .bg-amber-50 { background-color: rgba(251, 191, 36, 0.12) !important; }
+    .border-amber-200 { border-color: #fbbf24 !important; }
+    .text-amber-800 { color: #fcd34d !important; }
+
+    /* Inputs */
+    input, select, textarea {
+      background-color: var(--bg-input) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-main) !important;
+    }
+    input::placeholder { color: var(--text-secondary) !important; }
+    select option { background-color: var(--bg-card); }
+
+    /* Table */
+    thead tr { background-color: var(--bg-input) !important; }
+    tbody tr:hover { background-color: rgba(255,255,255,0.04) !important; }
+
+    /* Modal overlays */
+    .bg-slate-950\/75 { background-color: rgba(0,0,0,0.7) !important; }
+
+    /* ========== TRANSITIONS & UTILITIES ========== */
+    .tap-btn { transition: all 0.15s ease-in-out; user-select: none; }
+    .tap-btn:active { transform: scale(0.97); }
+
+    /* ========== PRINT ENGINE ========== */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      /* Hide interactive screen UI during print */
-      #screen-app,
-      #blueprint-modal,
-      #toast-container,
-      #confirm-modal,
-      #pin-modal {
-        display: none !important;
-      }
-
-      /* Show dedicated 1-page print container */
-      #print-sheet {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        font-size: 10.5px !important;
-        line-height: 1.3 !important;
-      }
-
-      .no-break {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      #screen-app, #blueprint-modal, #toast-container, #confirm-modal, #pin-modal, #comment-section { display: none !important; }
+      #print-sheet { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; font-size: 10.5px !important; line-height: 1.3 !important; }
+      .no-break { page-break-inside: avoid; break-inside: avoid; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- =====================================================================
+  <!-- ================================================================
        SCREEN APPLICATION WRAPPER
-       ===================================================================== -->
+       ================================================================ -->
   <div id="screen-app" class="flex-1 flex flex-col">
 
-    <!-- 1. TOP PROTOTYPE & PROPOSAL BANNER -->
+    <!-- 1. TOP BANNER -->
     <div class="bg-amber-500 text-slate-950 px-4 py-2.5 shadow-sm">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
         <div class="flex items-center gap-2 text-center sm:text-left">
           <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-950 text-amber-400 uppercase tracking-wider">
             Draft Prototype
           </span>
-          <span>For Management Review — Interactive Sample Data Only</span>
+          <span>For Operation Members Review — Interactive Sample Data Only</span>
         </div>
-        <button
-          onclick="toggleBlueprintModal(true)"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition cursor-pointer"
-        >
+        <button onclick="toggleBlueprintModal(true)"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition cursor-pointer">
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          Read Proposal &amp; Blueprint (5 Bosses Sign-Off)
+          Read Proposal &amp; Blueprint (Sign-Off)
         </button>
       </div>
     </div>
 
-    <!-- HEADER & ROLE SWITCHER BAR -->
-    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <!-- HEADER & ROLE SWITCHER -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30" style="background-color: var(--header-bg) !important;">
       <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- Brand / App Title -->
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-blue-bg); border: 1px solid var(--border-main);">
+            <svg class="w-6 h-6" style="color: var(--accent-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
             </svg>
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">
-              Facility &amp; Classroom Operations
-            </h1>
-            <p class="text-xs text-slate-400">QR Checklist, Shift Logs &amp; 1-Page Reporting System</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Facility &amp; Classroom Operations</h1>
+            <p class="text-xs" style="color: var(--text-secondary);">QR Checklist, Shift Logs &amp; 1-Page Reporting System</p>
           </div>
         </div>
 
-        <!-- 2. ROLE SWITCHER / PASSWORD GATE (DEMO MODE) -->
-        <div class="flex flex-wrap items-center gap-2 bg-slate-800/90 p-2 rounded-xl border border-slate-700">
+        <!-- ROLE SWITCHER + THEME TOGGLE -->
+        <div class="flex flex-wrap items-center gap-2 p-2 rounded-xl" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
           <div class="flex items-center gap-1.5 px-2">
-            <span class="w-2 h-2 rounded-full bg-sky-400" id="role-dot"></span>
-            <span class="text-xs font-semibold text-slate-300">Active Role:</span>
-            <span id="role-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">
-              OPS
-            </span>
+            <span class="w-2 h-2 rounded-full" id="role-dot" style="background-color: var(--accent-blue);"></span>
+            <span class="text-xs font-semibold" style="color: var(--text-secondary);">Active Role:</span>
+            <span id="role-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-md" style="background-color: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--border-main);">OPS</span>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button
-              onclick="openPinModal('OPS')"
-              id="btn-role-ops"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white"
-            >
-              OPS (PIN: 1111)
-            </button>
-            <button
-              onclick="openPinModal('ADMIN')"
-              id="btn-role-admin"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-700 text-slate-300 hover:bg-slate-600"
-            >
-              ADMIN (PIN: 9999)
+            <button onclick="openPinModal('OPS')" id="btn-role-ops" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" style="background-color: var(--btn-primary); color: #0b1120;">OPS (PIN: 1111)</button>
+            <button onclick="openPinModal('ADMIN')" id="btn-role-admin" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" style="background-color: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-main);">ADMIN (PIN: 9999)</button>
+            <!-- THEME TOGGLE -->
+            <button id="theme-toggle" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" style="background-color: var(--bg-input); color: var(--accent-blue); border: 1px solid var(--border-main);" title="Switch between Dark Blue and Dark Green mode">
+              <span id="theme-icon">🔵</span> <span id="theme-label">Blue</span>
             </button>
           </div>
         </div>
       </div>
 
       <!-- Role Rights Sub-bar -->
-      <div class="bg-slate-950/70 border-t border-slate-800 px-4 py-1.5">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+      <div class="border-t px-4 py-1.5" style="border-color: var(--header-border); background-color: rgba(0,0,0,0.2);">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color: var(--text-secondary);">
           <div id="role-permissions-text" class="flex items-center gap-2">
-            <span class="font-semibold text-sky-400">OPS Rights:</span>
-            <span>READ • WRITE • EXECUTE (Submit, View, Print 1-Page, Export CSV) — <span class="text-rose-400 font-semibold">Edit &amp; Purge Locked</span></span>
+            <span class="font-semibold" style="color: var(--accent-blue);">OPS Rights:</span>
+            <span>READ • WRITE • EXECUTE (Submit, View, Print 1-Page, Export CSV) — <span style="color: #f87171; font-weight: 600;">Edit &amp; Purge Locked</span></span>
           </div>
-          <button onclick="resetDemoData()" class="text-slate-400 hover:text-white underline cursor-pointer">
-            Reset Sample Data
-          </button>
+          <button onclick="resetDemoData()" class="underline cursor-pointer" style="color: var(--text-secondary);">Reset Sample Data</button>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER -->
+    <!-- MAIN CONTENT -->
     <main class="max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
 
-      <!-- EDITING MODE BANNER (Visible only when ADMIN is editing an existing log) -->
+      <!-- EDITING MODE BANNER -->
       <div id="edit-banner" class="hidden bg-indigo-600 text-white px-4 py-3 rounded-xl shadow flex flex-col sm:flex-row items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-sm font-semibold">
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,32 +207,22 @@
           </svg>
           <span>ADMIN EDIT MODE: Modifying Record <strong id="edit-record-label"></strong></span>
         </div>
-        <button onclick="cancelEditMode()" class="px-3 py-1 bg-white text-indigo-700 rounded-lg text-xs font-bold hover:bg-indigo-50 cursor-pointer">
-          Cancel Edit
-        </button>
+        <button onclick="cancelEditMode()" class="px-3 py-1 bg-white text-indigo-700 rounded-lg text-xs font-bold hover:bg-indigo-50 cursor-pointer">Cancel Edit</button>
       </div>
 
-      <!-- TOP GRID: QR SIMULATOR & SHIFT / SCHEDULE METADATA -->
+      <!-- TOP GRID: QR SIMULATOR & SHIFT METADATA -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- 3. SIMULATED QR SCAN & AUTO-TIMESTAMP CARD (5 Cols) -->
-        <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <!-- QR SCAN CARD -->
+        <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border p-5 flex flex-col justify-between" style="border-color: var(--border-main);">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                Step 1: Room QR Scan
-              </span>
-              <span class="text-xs text-slate-400 font-medium">18 Locations</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg" style="background-color: var(--accent-green-bg); color: var(--accent-green); border: 1px solid var(--border-main);">Step 1: Room QR Scan</span>
+              <span class="text-xs font-medium" style="color: var(--text-secondary);">18 Locations</span>
             </div>
 
-            <label for="location-select" class="block text-sm font-bold text-slate-800 mb-1.5">
-              Select Classroom / Hall Location
-            </label>
-            <select
-              id="location-select"
-              onchange="onLocationChange()"
-              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
+            <label for="location-select" class="block text-sm font-bold mb-1.5" style="color: var(--text-primary);">Select Classroom / Hall Location</label>
+            <select id="location-select" onchange="onLocationChange()" class="w-full rounded-xl border px-3.5 py-3 text-sm font-semibold focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);">
               <optgroup label="Classrooms — Level 2">
                 <option value="#2:1" data-type="classroom">Classroom #2:1 (Level 2)</option>
                 <option value="#2:2" data-type="classroom">Classroom #2:2 (Level 2)</option>
@@ -227,29 +249,21 @@
               </optgroup>
             </select>
 
-            <!-- Live Room QR Sticker Preview + Timestamp Box -->
-            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-4">
-              <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-xs shrink-0 flex flex-col items-center">
+            <!-- QR STICKER + TIMESTAMP -->
+            <div class="mt-4 p-3.5 rounded-xl flex items-center gap-4" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
+              <div class="bg-white p-2 rounded-xl border shadow-xs shrink-0 flex flex-col items-center" style="border-color: var(--border-main); background-color: #fff;">
                 <div id="room-qr-code" class="w-20 h-20 flex items-center justify-center"></div>
                 <span id="qr-sticker-label" class="mt-1 text-[10px] font-extrabold text-slate-800 tracking-tight">#2:1</span>
               </div>
               <div class="min-w-0 flex-1">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Locked Scan Timestamp</p>
-                <p id="scan-timestamp-display" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5 break-words">
-                  --
-                </p>
-                <p class="text-[11px] text-slate-500 mt-1">
-                  Format: <code class="bg-slate-200/70 px-1 rounded">dd mmm yyyy, hh:mm am/pm</code>
-                </p>
+                <p class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Locked Scan Timestamp</p>
+                <p id="scan-timestamp-display" class="text-sm sm:text-base font-extrabold mt-0.5 break-words" style="color: var(--text-primary);">--</p>
+                <p class="text-[11px] mt-1" style="color: var(--text-secondary);">Format: <code class="px-1 rounded" style="background-color: var(--bg-page);">dd mmm yyyy, hh:mm am/pm</code></p>
               </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            onclick="simulateQrScan()"
-            class="mt-4 w-full tap-btn inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm cursor-pointer"
-          >
+          <button type="button" onclick="simulateQrScan()" class="mt-4 w-full tap-btn inline-flex items-center justify-center gap-2 font-bold text-sm py-3 px-4 rounded-xl shadow-sm cursor-pointer" style="background-color: var(--accent-green); color: #0b1120;">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -258,51 +272,26 @@
           </button>
         </section>
 
-        <!-- 4. SHIFT, SCHEDULE & EVENT METADATA CARD (7 Cols) -->
-        <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <!-- SHIFT & SCHEDULE CARD -->
+        <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border p-5 flex flex-col justify-between" style="border-color: var(--border-main);">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg">
-                Step 2: Shift &amp; Schedule Details
-              </span>
-              <span class="text-xs text-slate-400 font-medium">Mon – Sun Coverage</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg" style="background-color: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--border-main);">Step 2: Shift &amp; Schedule Details</span>
+              <span class="text-xs font-medium" style="color: var(--text-secondary);">Mon – Sun Coverage</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Shift Toggle (AM / PM) -->
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Duty Shift
-                </label>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Duty Shift</label>
                 <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    id="shift-am-btn"
-                    onclick="setShift('AM Shift')"
-                    class="tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-sky-600 bg-sky-600 text-white cursor-pointer"
-                  >
-                    ☀️ AM Shift
-                  </button>
-                  <button
-                    type="button"
-                    id="shift-pm-btn"
-                    onclick="setShift('PM Shift')"
-                    class="tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer"
-                  >
-                    🌙 PM Shift
-                  </button>
+                  <button type="button" id="shift-am-btn" onclick="setShift('AM Shift')" class="tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 cursor-pointer" style="border-color: var(--btn-primary); background-color: var(--btn-primary); color: #0b1120;">☀️ AM Shift</button>
+                  <button type="button" id="shift-pm-btn" onclick="setShift('PM Shift')" class="tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 cursor-pointer" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-secondary);">🌙 PM Shift</button>
                 </div>
               </div>
 
-              <!-- Day of Week (Mon - Sun) -->
               <div>
-                <label for="day-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Day (Mon – Sun)
-                </label>
-                <select
-                  id="day-select"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                >
+                <label for="day-select" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Day (Mon – Sun)</label>
+                <select id="day-select" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);">
                   <option value="Monday">Monday</option>
                   <option value="Tuesday">Tuesday</option>
                   <option value="Wednesday">Wednesday</option>
@@ -313,15 +302,9 @@
                 </select>
               </div>
 
-              <!-- Event / Class Type -->
               <div>
-                <label for="event-type-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Class / Event Category
-                </label>
-                <select
-                  id="event-type-select"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                >
+                <label for="event-type-select" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Class / Event Category</label>
+                <select id="event-type-select" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);">
                   <option value="Regular Class">Regular Class (Mon–Sun)</option>
                   <option value="Daily Event">Daily Event (Mon–Sun)</option>
                   <option value="Weekly Event">Weekly Event (Mon–Sun)</option>
@@ -329,201 +312,99 @@
                 </select>
               </div>
 
-              <!-- Conducted By / Time Slot -->
               <div>
-                <label for="conducted-by-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Time &amp; Conducted By (XXXX)
-                </label>
-                <input
-                  type="text"
-                  id="conducted-by-input"
-                  placeholder="e.g. 09:00 AM - 11:00 AM | Ustaz Ahmad"
-                  value="09:00 AM - 11:30 AM | Ustaz Ahmad"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                />
+                <label for="conducted-by-input" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Time &amp; Conducted By (XXXX)</label>
+                <input type="text" id="conducted-by-input" placeholder="e.g. 09:00 AM - 11:00 AM | Ustaz Ahmad" value="09:00 AM - 11:30 AM | Ustaz Ahmad" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);" />
               </div>
             </div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: var(--border-main); color: var(--text-secondary);">
             <span>💡 <strong>Zero-Storage Photo Rule:</strong> Upload photos to team WhatsApp/chat group &amp; mark <em>Share Photo</em> Yes.</span>
           </div>
         </section>
       </div>
 
-      <!-- 5. COMPLETE INSPECTION CHECKLIST CARD -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+      <!-- CHECKLIST CARD -->
+      <section class="bg-white rounded-2xl shadow-sm border p-5" style="border-color: var(--border-main);">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-main);">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">
-                Step 3: Inspection Checklist
-              </span>
-              <span id="checklist-count-badge" class="text-xs font-semibold text-slate-500">
-                16 Checkpoints
-              </span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg" style="background-color: rgba(129,140,248,0.12); color: #a5b4fc; border: 1px solid var(--border-main);">Step 3: Inspection Checklist</span>
+              <span id="checklist-count-badge" class="text-xs font-semibold" style="color: var(--text-secondary);">16 Checkpoints</span>
             </div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
-              Room &amp; Hall Readiness Verification
-            </h2>
+            <h2 class="text-base sm:text-lg font-bold mt-1" style="color: var(--text-primary);">Room &amp; Hall Readiness Verification</h2>
           </div>
 
-          <!-- Checklist View Mode & Quick Helpers -->
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Toggle All Items vs Hall-Specific Only -->
-            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-              <button
-                type="button"
-                id="view-all-btn"
-                onclick="setChecklistFilter('all')"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer"
-              >
-                All Items (16)
-              </button>
-              <button
-                type="button"
-                id="view-hall-btn"
-                onclick="setChecklistFilter('hall')"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer"
-              >
-                Hall-Specific Only (3)
-              </button>
+            <div class="inline-flex rounded-xl p-1 border" style="background-color: var(--bg-input); border-color: var(--border-main);">
+              <button type="button" id="view-all-btn" onclick="setChecklistFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background-color: var(--bg-card); color: var(--text-primary);">All Items (16)</button>
+              <button type="button" id="view-hall-btn" onclick="setChecklistFilter('hall')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="color: var(--text-secondary);">Hall-Specific Only (3)</button>
             </div>
 
-            <button
-              type="button"
-              onclick="markAllYes()"
-              class="tap-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
-            >
-              ✓ Mark All Yes
-            </button>
-
-            <button
-              type="button"
-              onclick="markAllNo()"
-              class="tap-btn px-3 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 cursor-pointer"
-            >
-              ✕ Reset All No
-            </button>
+            <button type="button" onclick="markAllYes()" class="tap-btn px-3 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--accent-green-bg); color: var(--accent-green); border: 1px solid var(--border-main);">✓ Mark All Yes</button>
+            <button type="button" onclick="markAllNo()" class="tap-btn px-3 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: rgba(248,113,113,0.12); color: #fca5a5; border: 1px solid var(--border-main);">✕ Reset All No</button>
           </div>
         </div>
 
-        <!-- Classroom Items Section -->
         <div id="classroom-items-wrapper" class="mt-4">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
-            Classroom &amp; General Readiness (Items 1–13)
-          </h3>
-          <div id="classroom-checklist-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Populated dynamically via JavaScript -->
-          </div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider mb-3" style="color: var(--text-secondary);">Classroom &amp; General Readiness (Items 1–13)</h3>
+          <div id="classroom-checklist-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- Hall & General Maintenance Section -->
-        <div id="hall-items-wrapper" class="mt-6 pt-5 border-t border-slate-200">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-3">
-            Hall, Prayer Hall &amp; Floor Maintenance (Items 14–16)
-          </h3>
-          <div id="hall-checklist-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- Populated dynamically via JavaScript -->
-          </div>
+        <div id="hall-items-wrapper" class="mt-6 pt-5 border-t" style="border-color: var(--border-main);">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider mb-3" style="color: #fcd34d;">Hall, Prayer Hall &amp; Floor Maintenance (Items 14–16)</h3>
+          <div id="hall-checklist-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- Optional Remarks -->
-        <div class="mt-5 pt-4 border-t border-slate-200">
-          <label for="remarks-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-            Optional Remarks / Maintenance Fault Note
-          </label>
-          <input
-            type="text"
-            id="remarks-input"
-            placeholder="e.g. All clean and ready. / Green marker replaced."
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+        <div class="mt-5 pt-4 border-t" style="border-color: var(--border-main);">
+          <label for="remarks-input" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Optional Remarks / Maintenance Fault Note</label>
+          <input type="text" id="remarks-input" placeholder="e.g. All clean and ready. / Green marker replaced." class="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);" />
         </div>
 
-        <!-- Primary Action Bar: SAVE, PRINT FIT TO 1 PAGE, EXPORT CSV -->
-        <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <button
-            type="button"
-            onclick="saveChecklistRecord()"
-            id="save-btn"
-            class="tap-btn inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 px-6 rounded-xl shadow cursor-pointer"
-          >
-            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
+        <div class="mt-6 pt-4 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3" style="border-color: var(--border-main);">
+          <button type="button" onclick="saveChecklistRecord()" id="save-btn" class="tap-btn inline-flex items-center justify-center gap-2 font-bold text-sm py-3 px-6 rounded-xl shadow cursor-pointer" style="background-color: var(--btn-primary); color: #0b1120;">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
             <span id="save-btn-text">SAVE CHECKLIST RECORD</span>
           </button>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onclick="printCurrentDraftOnePage()"
-              class="flex-1 sm:flex-initial tap-btn inline-flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-xs cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
+            <button type="button" onclick="printCurrentDraftOnePage()" class="flex-1 sm:flex-initial tap-btn inline-flex items-center justify-center gap-1.5 font-bold text-xs py-3 px-4 rounded-xl shadow-xs cursor-pointer" style="background-color: #818cf8; color: #0b1120;">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
               PRINT / PDF (FIT 1 PAGE)
             </button>
-
-            <button
-              type="button"
-              onclick="exportLogsToCSV()"
-              class="flex-1 sm:flex-initial tap-btn inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-xs cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
+            <button type="button" onclick="exportLogsToCSV()" class="flex-1 sm:flex-initial tap-btn inline-flex items-center justify-center gap-1.5 font-bold text-xs py-3 px-4 rounded-xl shadow-xs cursor-pointer" style="background-color: var(--accent-green); color: #0b1120;">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
               EXPORT CSV
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 6. SUBMITTED LOGS TABLE & CRUD / EXPORT CONTROLS -->
-      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+      <!-- SUBMITTED LOGS TABLE -->
+      <section class="bg-white rounded-2xl shadow-sm border p-5" style="border-color: var(--border-main);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border-main);">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">
-              Submitted Inspection Logs (<span id="logs-count">0</span>)
-            </h2>
-            <p class="text-xs text-slate-500">
-              OPS can View, Print 1-Page, and Export CSV. Switch to <strong>ADMIN (PIN: 9999)</strong> to unlock Edit &amp; Purge.
-            </p>
+            <h2 class="text-base sm:text-lg font-bold" style="color: var(--text-primary);">Submitted Inspection Logs (<span id="logs-count">0</span>)</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">OPS can View, Print 1-Page, and Export CSV. Switch to <strong>ADMIN (PIN: 9999)</strong> to unlock Edit &amp; Purge.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onclick="printShiftSummaryOnePage()"
-              class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+            <button type="button" onclick="printShiftSummaryOnePage()" class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-main);">
+              <svg class="w-4 h-4" style="color: #fbbf24;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               Print All Logs Summary (1 Page)
             </button>
-
-            <button
-              type="button"
-              id="purge-all-btn"
-              onclick="requestPurgeAll()"
-              class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
+            <button type="button" id="purge-all-btn" onclick="requestPurgeAll()" class="tap-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" style="background-color: #f87171; color: #0b1120;">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
               PURGE ALL (ADMIN)
             </button>
           </div>
         </div>
 
-        <!-- Responsive Table Wrapper -->
         <div class="mt-4 overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 bg-slate-50">
+              <tr class="border-b text-[11px] font-extrabold uppercase tracking-wider" style="border-color: var(--border-main); color: var(--text-secondary);">
                 <th class="py-3 px-3 rounded-tl-lg">Room / Hall</th>
                 <th class="py-3 px-3">QR Scan Timestamp</th>
                 <th class="py-3 px-3">Shift &amp; Schedule</th>
@@ -531,221 +412,206 @@
                 <th class="py-3 px-3 text-right rounded-tr-lg">Actions</th>
               </tr>
             </thead>
-            <tbody id="logs-tbody" class="divide-y divide-slate-100 text-sm">
-              <!-- Populated dynamically via JavaScript -->
-            </tbody>
+            <tbody id="logs-tbody" class="divide-y text-sm" style="border-color: var(--border-main);"></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- ================================================================
+           COMMENT / SUGGESTION SECTION (NEW)
+           ================================================================ -->
+      <section id="comment-section" class="bg-white rounded-2xl shadow-sm border p-5" style="border-color: var(--border-main);">
+        <div class="flex items-center gap-2 mb-3">
+          <svg class="w-5 h-5" style="color: var(--accent-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" /></svg>
+          <h2 class="text-base sm:text-lg font-bold" style="color: var(--text-primary);">Operation Members’ Suggestions &amp; Comments</h2>
+        </div>
+        <p class="text-xs mb-4" style="color: var(--text-secondary);">Have a suggestion or need to report an issue? Write it below. All comments are stored locally on this device.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div>
+            <label for="comment-name" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Your Name (optional)</label>
+            <input type="text" id="comment-name" placeholder="e.g. Ops Member A" class="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);" />
+          </div>
+          <div>
+            <label for="comment-role" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Role</label>
+            <select id="comment-role" class="w-full rounded-xl border px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);">
+              <option value="OPS">OPS / Operations</option>
+              <option value="ADMIN">ADMIN / Management</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="comment-text" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Your Comment / Suggestion</label>
+          <textarea id="comment-text" rows="3" placeholder="Write your feedback, suggestion, or issue here…" class="w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 resize-y" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <button type="button" onclick="submitComment()" class="tap-btn inline-flex items-center gap-2 font-bold text-sm py-2.5 px-5 rounded-xl shadow cursor-pointer" style="background-color: var(--accent-blue); color: #0b1120;">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+            Submit Comment
+          </button>
+          <span id="comment-count" class="text-xs" style="color: var(--text-secondary);">0 comments</span>
+        </div>
+
+        <!-- Comment Feed -->
+        <div id="comment-list" class="mt-4 space-y-3 max-h-64 overflow-y-auto"></div>
       </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-      Draft Prototype for Management Review • Proposed Stack: GitHub + Cloudflare Pages + Supabase ($0/mo Free Tier Architecture)
+    <footer class="bg-white border-t py-4 px-4 text-center text-xs" style="border-color: var(--border-main); color: var(--text-secondary); background-color: var(--bg-card) !important;">
+      <p>Crafted by dzul art • Draft Prototype for Operation Members Review</p>
+      <p class="mt-1">Proposed Stack: GitHub + Cloudflare Pages + Supabase ($0/mo Free Tier Architecture)</p>
     </footer>
   </div>
 
-  <!-- =====================================================================
-       DEDICATED 1-PAGE PRINT SHEET (HIDDEN ON SCREEN, SHOWN ON PRINT / PDF)
-       ===================================================================== -->
+  <!-- 1-PAGE PRINT SHEET (HIDDEN ON SCREEN) -->
   <div id="print-sheet" class="hidden"></div>
 
-  <!-- =====================================================================
-       MODAL 1: PROPOSAL & ARCHITECTURE BLUEPRINT (FOR THE 5 BOSSES)
-       ===================================================================== -->
+  <!-- BLUEPRINT MODAL -->
   <div id="blueprint-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <!-- Modal Header -->
-      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border overflow-hidden" style="border-color: var(--border-main); background-color: var(--bg-card);">
+      <div class="px-5 py-4 flex items-center justify-between shrink-0" style="background-color: var(--header-bg); color: var(--text-primary);">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Management Review Document</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider" style="color: #fbbf24;">Management Review Document</span>
           <h2 class="text-lg font-extrabold">Project Proposal &amp; Technical Blueprint</h2>
         </div>
-        <button onclick="toggleBlueprintModal(false)" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button onclick="toggleBlueprintModal(false)" class="p-2 rounded-lg cursor-pointer" style="background-color: var(--bg-input); color: var(--text-secondary);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
-      <!-- Modal Scrollable Content -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-          <p class="font-bold">Purpose of This Interactive Prototype:</p>
-          <p class="text-xs mt-1">
-            Before connecting the live cloud database and printing physical QR stickers across Levels 1–4, management can test this working model and confirm the <strong>5 key operational decisions</strong> at the bottom of this brief.
-          </p>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm leading-relaxed" style="color: var(--text-primary);">
+        <div class="p-4 rounded-xl" style="background-color: rgba(251,191,36,0.12); border: 1px solid var(--border-main);">
+          <p class="font-bold" style="color: #fcd34d;">Purpose of This Interactive Prototype:</p>
+          <p class="text-xs mt-1" style="color: var(--text-primary);">Before connecting the live cloud database and printing physical QR stickers across Levels 1–4, operation members can test this working model and confirm the <strong>5 key operational decisions</strong> at the bottom of this brief.</p>
         </div>
 
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 mb-1.5">1. Zero-Cost Cloud Architecture</h3>
-          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-            <li><strong>Frontend Hosting:</strong> GitHub + Cloudflare Pages ($0/month, fast mobile loading, mandatory HTTPS for phone QR camera access).</li>
-            <li><strong>Cloud Database:</strong> Supabase PostgreSQL ($0/month free tier holds 500MB of text logs — enough for several years of daily AM/PM records).</li>
-            <li><strong>Smart Zero-Storage Photo Strategy:</strong> Uploading 70+ high-res phone photos daily would fill free storage within a week. Instead, staff post Before/After photos into the existing team chat group and tick <em>"Share Photo Before / After: Yes"</em> in the app — keeping hosting costs permanently at $0.</li>
+          <h3 class="text-base font-extrabold mb-1.5" style="color: var(--text-primary);">1. Zero-Cost Cloud Architecture</h3>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm" style="color: var(--text-secondary);">
+            <li><strong style="color: var(--text-primary);">Frontend Hosting:</strong> GitHub + Cloudflare Pages ($0/month, fast mobile loading, mandatory HTTPS for phone QR camera access).</li>
+            <li><strong style="color: var(--text-primary);">Cloud Database:</strong> Supabase PostgreSQL ($0/month free tier holds 500MB of text logs — enough for several years of daily AM/PM records).</li>
+            <li><strong style="color: var(--text-primary);">Smart Zero-Storage Photo Strategy:</strong> Uploading 70+ high-res phone photos daily would fill free storage within a week. Instead, staff post Before/After photos into the existing team chat group and tick <em>"Share Photo Before / After: Yes"</em> in the app — keeping hosting costs permanently at $0.</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 mb-1.5">2. Two-Tier Password Access Control</h3>
+          <h3 class="text-base font-extrabold mb-1.5" style="color: var(--text-primary);">2. Two-Tier Password Access Control</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
-              <p class="font-extrabold text-sky-900">OPS Password (Operations Staff)</p>
-              <p class="mt-1 text-sky-800"><strong>READ, WRITE, EXECUTE:</strong> Scan room QR codes, submit checklists, view schedules, and print/export CSV. Strictly blocked from editing past records or deleting data.</p>
+            <div class="p-3 rounded-xl" style="background-color: var(--accent-blue-bg); border: 1px solid var(--border-main);">
+              <p class="font-extrabold" style="color: var(--accent-blue);">OPS Password (Operations Staff)</p>
+              <p class="mt-1" style="color: var(--text-secondary);"><strong>READ, WRITE, EXECUTE:</strong> Scan room QR codes, submit checklists, view schedules, and print/export CSV. Strictly blocked from editing past records or deleting data.</p>
             </div>
-            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
-              <p class="font-extrabold text-indigo-900">ADMIN Password (Management)</p>
-              <p class="mt-1 text-indigo-800"><strong>READ, WRITE, EXECUTE, PURGE:</strong> Full operational access plus ability to edit submitted logs, update schedules, and purge old records.</p>
+            <div class="p-3 rounded-xl" style="background-color: rgba(129,140,248,0.12); border: 1px solid var(--border-main);">
+              <p class="font-extrabold" style="color: #a5b4fc;">ADMIN Password (Management)</p>
+              <p class="mt-1" style="color: var(--text-secondary);"><strong>READ, WRITE, EXECUTE, PURGE:</strong> Full operational access plus ability to edit submitted logs, update schedules, and purge old records.</p>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 mb-1.5">3. Realistic After-Hours &amp; OFF-Day Timeline (~2–3 Weeks)</h3>
-          <p class="text-xs text-slate-500 mb-2">
-            Built outside regular shift hours (evenings after work &amp; scheduled OFF days), starting only after management confirms final scope.
-          </p>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <h3 class="text-base font-extrabold mb-1.5" style="color: var(--text-primary);">3. Realistic After-Hours &amp; OFF-Day Timeline (~2–3 Weeks)</h3>
+          <p class="text-xs mb-2" style="color: var(--text-secondary);">Built outside regular shift hours (evenings after work &amp; scheduled OFF days), starting only after management confirms final scope.</p>
+          <div class="overflow-x-auto border rounded-xl" style="border-color: var(--border-main);">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-100 text-slate-700 font-bold">
+              <thead class="font-bold" style="background-color: var(--bg-input); color: var(--text-primary);">
                 <tr>
                   <th class="p-2.5">Phase</th>
                   <th class="p-2.5">Deliverables</th>
                   <th class="p-2.5">Target Window</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr>
-                  <td class="p-2.5 font-semibold">1. Bosses Review &amp; Sign-Off</td>
-                  <td class="p-2.5">Bosses test this prototype &amp; confirm the 5 decisions below</td>
-                  <td class="p-2.5 font-semibold">Before Build</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold">2. Database &amp; Security</td>
-                  <td class="p-2.5">Supabase tables + OPS/ADMIN permissions setup</td>
-                  <td class="p-2.5 font-semibold">OFF Day / Evening 1–2</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold">3. Live QR Scanner &amp; App</td>
-                  <td class="p-2.5">Mobile camera QR scanner, auto-timestamping, CRUD logic</td>
-                  <td class="p-2.5 font-semibold">OFF Days / Evenings 3–6</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold">4. Print 1-Page &amp; CSV</td>
-                  <td class="p-2.5">A4 single-page print layout + filtered CSV downloads</td>
-                  <td class="p-2.5 font-semibold">OFF Day / Evening 7–8</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold">5. Field Rollout (L1–L4)</td>
-                  <td class="p-2.5">Print 18 QR stickers, test iOS/Android cameras &amp; Wi-Fi</td>
-                  <td class="p-2.5 font-semibold">OFF Days / Evenings 9–10</td>
-                </tr>
+              <tbody class="divide-y" style="border-color: var(--border-main); color: var(--text-secondary);">
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">1. Review &amp; Sign-Off</td><td class="p-2.5">Review prototype &amp; confirm the 5 decisions below</td><td class="p-2.5 font-semibold">Before Build</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">2. Database &amp; Security</td><td class="p-2.5">Supabase tables + OPS/ADMIN permissions setup</td><td class="p-2.5 font-semibold">OFF Day / Evening 1–2</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">3. Live QR Scanner &amp; App</td><td class="p-2.5">Mobile camera QR scanner, auto-timestamping, CRUD logic</td><td class="p-2.5 font-semibold">OFF Days / Evenings 3–6</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">4. Print 1-Page &amp; CSV</td><td class="p-2.5">A4 single-page print layout + filtered CSV downloads</td><td class="p-2.5 font-semibold">OFF Day / Evening 7–8</td></tr>
+                <tr><td class="p-2.5 font-semibold" style="color: var(--text-primary);">5. Field Rollout (L1–L4)</td><td class="p-2.5">Print 18 QR stickers, test iOS/Android cameras &amp; Wi-Fi</td><td class="p-2.5 font-semibold">OFF Days / Evenings 9–10</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-900 text-white">
-          <h3 class="text-sm font-extrabold text-amber-400 uppercase tracking-wider mb-2">
-            5 Decisions Required from Management Before Live Build
-          </h3>
-          <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-200">
-            <li><strong>Checklist Separation:</strong> Should Halls/Prayer Halls/Roof Top show <em>only</em> (Vacuums, Arrange Carpets, Arrange Chairs), or all 16 items?</li>
-            <li><strong>1-Page Print / PDF Format:</strong> Should Print Fit to 1 Page generate <em>1 page per room inspection</em> or <em>1 summary sheet for the whole shift</em>?</li>
-            <li><strong>Schedule Updates:</strong> Will Regular Classes &amp; Weekly/Adhoc Events be updated via an Admin form or fixed schedule?</li>
-    <!-- FOOTER -->
-    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-      Draft Proposal &amp; Prototype (After-Hours / OFF-Day Build) • Proposed Stack: GitHub + Cloudflare Pages + Supabase ($0/mo Free Tier)
-    </footer>
-  </div>
+        <div class="p-4 rounded-xl" style="background-color: var(--header-bg); border: 1px solid var(--border-main);">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider mb-2" style="color: #fbbf24;">5 Decisions Required Before Live Build</h3>
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs" style="color: var(--text-secondary);">
+            <li><strong style="color: var(--text-primary);">Checklist Separation:</strong> Should Halls/Prayer Halls/Roof Top show <em>only</em> (Vacuums, Arrange Carpets, Arrange Chairs), or all 16 items?</li>
+            <li><strong style="color: var(--text-primary);">1-Page Print / PDF Format:</strong> Should Print Fit to 1 Page generate <em>1 page per room inspection</em> or <em>1 summary sheet for the whole shift</em>?</li>
+            <li><strong style="color: var(--text-primary);">Schedule Updates:</strong> Will Regular Classes &amp; Weekly/Adhoc Events be updated via an Admin form or fixed schedule?</li>
+            <li><strong style="color: var(--text-primary);">Photo Sharing:</strong> Confirm using WhatsApp/chat group for Before/After photos instead of in-app photo storage?</li>
+            <li><strong style="color: var(--text-primary);">QR Sticker Placement:</strong> Where exactly on each door/wall should the 18 QR stickers be mounted for easy scanning?</li>
+          </ol>
+        </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex justify-end shrink-0">
-        <button onclick="toggleBlueprintModal(false)" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">
-          Back to Interactive Prototype
-        </button>
+      <div class="px-5 py-3 border-t flex justify-end shrink-0" style="border-color: var(--border-main); background-color: var(--bg-input);">
+        <button onclick="toggleBlueprintModal(false)" class="px-5 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--btn-primary); color: #0b1120;">Back to Prototype</button>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: DEMO PIN / ROLE LOGIN GATE
-       ===================================================================== -->
+  <!-- PIN MODAL -->
   <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border" style="border-color: var(--border-main); background-color: var(--bg-card);">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-slate-900" id="pin-modal-title">Switch to ADMIN Role</h3>
-        <button onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+        <h3 class="text-base font-extrabold" id="pin-modal-title" style="color: var(--text-primary);">Switch to ADMIN Role</h3>
+        <button onclick="closePinModal()" class="cursor-pointer" style="color: var(--text-secondary);">✕</button>
       </div>
-      <p class="text-xs text-slate-600 mb-3" id="pin-modal-desc">
-        Enter the demo PIN to unlock role permissions.
-      </p>
+      <p class="text-xs mb-3" id="pin-modal-desc" style="color: var(--text-secondary);">Enter the demo PIN to unlock role permissions.</p>
 
-      <input
-        type="password"
-        id="pin-input"
-        maxlength="6"
-        placeholder="Enter PIN"
-        class="w-full text-center tracking-widest text-lg font-extrabold rounded-xl border border-slate-300 bg-slate-50 py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-      />
-      <p id="pin-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5 text-center">
-        Incorrect PIN. Use the Quick Demo Fill button below.
-      </p>
+      <input type="password" id="pin-input" maxlength="6" placeholder="Enter PIN" class="w-full text-center tracking-widest text-lg font-extrabold rounded-xl border py-2.5 px-4 focus:outline-none focus:ring-2" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);" />
+      <p id="pin-error" class="hidden text-xs font-semibold mt-1.5 text-center" style="color: #f87171;">Incorrect PIN. Use the Quick Demo Fill button below.</p>
 
       <div class="mt-4 flex flex-col gap-2">
-        <button
-          type="button"
-          onclick="verifyPinSubmit()"
-          class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
-        >
-          Unlock Role
-        </button>
-        <button
-          type="button"
-          onclick="quickDemoFillPin()"
-          class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300 cursor-pointer"
-        >
-          ⚡ Quick Demo Fill PIN (<span id="quick-pin-hint">9999</span>)
-        </button>
+        <button type="button" onclick="verifyPinSubmit()" class="w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--btn-primary); color: #0b1120;">Unlock Role</button>
+        <button type="button" onclick="quickDemoFillPin()" class="w-full py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: rgba(251,191,36,0.2); color: #fcd34d; border: 1px solid var(--border-main);">⚡ Quick Demo Fill PIN (<span id="quick-pin-hint">9999</span>)</button>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 3: CUSTOM CONFIRMATION DIALOG (NO alert() OR confirm())
-       ===================================================================== -->
+  <!-- CONFIRM MODAL -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
-      <h3 class="text-base font-extrabold text-slate-900" id="confirm-title">Confirm Action</h3>
-      <p class="text-xs text-slate-600 mt-2 leading-relaxed" id="confirm-message">Are you sure?</p>
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border" style="border-color: var(--border-main); background-color: var(--bg-card);">
+      <h3 class="text-base font-extrabold" id="confirm-title" style="color: var(--text-primary);">Confirm Action</h3>
+      <p class="text-xs mt-2 leading-relaxed" id="confirm-message" style="color: var(--text-secondary);">Are you sure?</p>
       <div class="mt-5 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onclick="closeConfirmModal()"
-          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          id="confirm-proceed-btn"
-          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
-        >
-          Yes, Proceed
-        </button>
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--bg-input); color: var(--text-primary);">Cancel</button>
+        <button type="button" id="confirm-proceed-btn" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" style="background-color: #f87171; color: #0b1120;">Yes, Proceed</button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
+  <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- =====================================================================
-       JAVASCRIPT APPLICATION LOGIC
-       ===================================================================== -->
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
   <script>
-    // 1. MASTER CHECKLIST DEFINITIONS
+    // ---------- THEME ----------
+    let currentTheme = 'blue';
+    function toggleTheme() {
+      currentTheme = currentTheme === 'blue' ? 'green' : 'blue';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('theme-icon').textContent = currentTheme === 'blue' ? '🔵' : '🟢';
+      document.getElementById('theme-label').textContent = currentTheme === 'blue' ? 'Blue' : 'Green';
+      localStorage.setItem('facility_theme', currentTheme);
+      showToast(`Switched to ${currentTheme.toUpperCase()} mode`, 'info');
+    }
+    (function restoreTheme() {
+      const saved = localStorage.getItem('facility_theme');
+      if (saved === 'green') {
+        currentTheme = 'green';
+        document.documentElement.setAttribute('data-theme', 'green');
+        document.getElementById('theme-icon').textContent = '🟢';
+        document.getElementById('theme-label').textContent = 'Green';
+      }
+    })();
+
+    // ---------- CHECKLIST DEFINITIONS ----------
     const CLASSROOM_ITEMS = [
       { id: 'tidy', label: 'Tidy' },
       { id: 'tables', label: 'Tables (14)' },
@@ -761,195 +627,121 @@
       { id: 'teacher_desk', label: 'Teacher Table and Chair' },
       { id: 'speaker', label: 'Standing Speaker' }
     ];
-
     const HALL_ITEMS = [
       { id: 'vacuums', label: 'Vacuums' },
       { id: 'arrange_carpets', label: 'Arrange Carpets' },
       { id: 'arrange_chairs', label: 'Arrange Chairs' }
     ];
-
     const ALL_ITEMS = [...CLASSROOM_ITEMS, ...HALL_ITEMS];
     const STORAGE_KEY = 'facility_checklist_prototype_logs_v1';
+    const COMMENT_STORAGE_KEY = 'facility_comments_v1';
 
-    // 2. APPLICATION STATE
-    let currentRole = 'OPS'; // 'OPS' (PIN 1111) or 'ADMIN' (PIN 9999)
+    // ---------- STATE ----------
+    let currentRole = 'OPS';
     let targetPinRole = 'ADMIN';
     let currentShift = 'AM Shift';
     let lockedTimestamp = '';
-    let checklistFilter = 'all'; // 'all' or 'hall'
+    let checklistFilter = 'all';
     let checklistAnswers = {};
     let editingLogId = null;
     let logs = [];
     let pendingConfirmCallback = null;
+    let comments = [];
 
-    // 3. TIMESTAMP FORMATTER: dd mmm yyyy, hh:mm am/pm
+    // ---------- TIMESTAMP ----------
     function formatCustomTimestamp(dateObj = new Date()) {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const dd = String(dateObj.getDate()).padStart(2, '0');
       const mmm = months[dateObj.getMonth()];
       const yyyy = dateObj.getFullYear();
-
       let hours = dateObj.getHours();
       const minutes = String(dateObj.getMinutes()).padStart(2, '0');
       const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12;
-      hours = hours ? hours : 12;
+      hours = hours % 12; hours = hours ? hours : 12;
       const hh = String(hours).padStart(2, '0');
-
       return `${dd} ${mmm} ${yyyy}, ${hh}:${minutes} ${ampm}`;
     }
 
-    // 4. SAMPLE PRE-POPULATED LOGS FOR MANAGEMENT DEMO
+    // ---------- SAMPLE LOGS ----------
     function getDefaultSampleLogs() {
       const makeAnswers = (defaultVal, overrides = {}) => {
         const obj = {};
-        ALL_ITEMS.forEach(item => {
-          obj[item.id] = overrides[item.id] !== undefined ? overrides[item.id] : defaultVal;
-        });
+        ALL_ITEMS.forEach(item => { obj[item.id] = overrides[item.id] !== undefined ? overrides[item.id] : defaultVal; });
         return obj;
       };
-
       return [
-        {
-          id: 'LOG-1001',
-          location: '#2:1',
-          locationType: 'classroom',
-          timestamp: '05 Dec 2026, 08:15 AM',
-          shift: 'AM Shift',
-          day: 'Saturday',
-          eventType: 'Regular Class',
-          conductedBy: '09:00 AM - 12:00 PM | Ustaz Ahmad',
-          filterMode: 'all',
-          answers: makeAnswers('Yes', { markers: 'No' }),
-          remarks: 'Green whiteboard marker dry; replaced from store.',
-          submittedBy: 'OPS'
-        },
-        {
-          id: 'LOG-1002',
-          location: 'Level 1 Prayer Hall',
-          locationType: 'hall',
-          timestamp: '05 Dec 2026, 11:40 AM',
-          shift: 'AM Shift',
-          day: 'Saturday',
-          eventType: 'Daily Event',
-          conductedBy: '12:30 PM - 02:00 PM | Zohor & Community Briefing',
-          filterMode: 'hall',
-          answers: makeAnswers('Yes'),
-          remarks: 'Carpets vacuumed and aligned before Zohor.',
-          submittedBy: 'OPS'
-        },
-        {
-          id: 'LOG-1003',
-          location: 'Level 3 Auditorium',
-          locationType: 'hall',
-          timestamp: '04 Dec 2026, 06:50 PM',
-          shift: 'PM Shift',
-          day: 'Friday',
-          eventType: 'Weekly Event',
-          conductedBy: '08:00 PM - 10:00 PM | Youth Forum Committee',
-          filterMode: 'all',
-          answers: makeAnswers('Yes'),
-          remarks: 'Standing speaker tested, 30 chairs arranged in rows.',
-          submittedBy: 'ADMIN'
-        }
+        { id:'LOG-1001', location:'#2:1', locationType:'classroom', timestamp:'05 Dec 2026, 08:15 AM', shift:'AM Shift', day:'Saturday', eventType:'Regular Class', conductedBy:'09:00 AM - 12:00 PM | Ustaz Ahmad', filterMode:'all', answers: makeAnswers('Yes', {markers:'No'}), remarks:'Green whiteboard marker dry; replaced from store.', submittedBy:'OPS' },
+        { id:'LOG-1002', location:'Level 1 Prayer Hall', locationType:'hall', timestamp:'05 Dec 2026, 11:40 AM', shift:'AM Shift', day:'Saturday', eventType:'Daily Event', conductedBy:'12:30 PM - 02:00 PM | Zohor & Community Briefing', filterMode:'hall', answers: makeAnswers('Yes'), remarks:'Carpets vacuumed and aligned before Zohor.', submittedBy:'OPS' },
+        { id:'LOG-1003', location:'Level 3 Auditorium', locationType:'hall', timestamp:'04 Dec 2026, 06:50 PM', shift:'PM Shift', day:'Friday', eventType:'Weekly Event', conductedBy:'08:00 PM - 10:00 PM | Youth Forum Committee', filterMode:'all', answers: makeAnswers('Yes'), remarks:'Standing speaker tested, 30 chairs arranged in rows.', submittedBy:'ADMIN' }
       ];
     }
 
-    // 5. INITIALIZATION ON PAGE LOAD
+    // ---------- INIT ----------
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          logs = JSON.parse(saved);
-        } else {
-          logs = getDefaultSampleLogs();
-          saveLogsToStorage();
-        }
-      } catch (e) {
-        logs = getDefaultSampleLogs();
-      }
+        logs = saved ? JSON.parse(saved) : getDefaultSampleLogs();
+        if (!saved) saveLogsToStorage();
+      } catch(e) { logs = getDefaultSampleLogs(); }
 
-      // Set today's day of week
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      try {
+        const savedComments = localStorage.getItem(COMMENT_STORAGE_KEY);
+        comments = savedComments ? JSON.parse(savedComments) : [];
+      } catch(e) { comments = []; }
+
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
       document.getElementById('day-select').value = days[new Date().getDay()];
 
-      // Default all checklist answers to 'No' (highlighted in solid red)
       resetFormAnswers('No');
       simulateQrScan(true);
       updateRoleUI();
       renderChecklist();
       renderLogsTable();
+      renderComments();
     });
 
     function saveLogsToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      } catch (e) {
-        // Ignore storage quota issues in restricted browsers
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch(e) {}
+    }
+    function saveCommentsToStorage() {
+      try { localStorage.setItem(COMMENT_STORAGE_KEY, JSON.stringify(comments)); } catch(e) {}
     }
 
-    // 6. QR CODE & LOCATION HANDLING
+    // ---------- QR ----------
     function onLocationChange() {
       const select = document.getElementById('location-select');
-      const selectedOpt = select.options[select.selectedIndex];
-      const type = selectedOpt.getAttribute('data-type');
-
-      // Automatically suggest Hall-Specific view when a Hall is selected
-      if (type === 'hall') {
-        setChecklistFilter('hall');
-      } else {
-        setChecklistFilter('all');
-      }
-
-      // Reset checklist answers to default 'No' when switching locations (unless editing)
-      if (!editingLogId) {
-        resetFormAnswers('No');
-        renderChecklist();
-      }
-
+      const type = select.options[select.selectedIndex].getAttribute('data-type');
+      if (type === 'hall') setChecklistFilter('hall'); else setChecklistFilter('all');
+      if (!editingLogId) { resetFormAnswers('No'); renderChecklist(); }
       simulateQrScan(true);
     }
 
     function simulateQrScan(silent = false) {
       const locationVal = document.getElementById('location-select').value;
       lockedTimestamp = formatCustomTimestamp(new Date());
-
       document.getElementById('scan-timestamp-display').textContent = lockedTimestamp;
       document.getElementById('qr-sticker-label').textContent = locationVal;
 
-      // Render crisp QR code preview for the selected location
       const qrContainer = document.getElementById('room-qr-code');
       qrContainer.innerHTML = '';
       if (typeof QRCode !== 'undefined') {
         new QRCode(qrContainer, {
           text: `FACILITY-CHECKLIST|UNIT:${locationVal}`,
-          width: 72,
-          height: 72,
-          colorDark: '#0f172a',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
+          width: 72, height: 72, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
         });
       }
-
-      if (!silent) {
-        showToast(`QR Scanned for ${locationVal} at ${lockedTimestamp}`, 'success');
-      }
+      if (!silent) showToast(`QR Scanned for ${locationVal} at ${lockedTimestamp}`, 'success');
     }
 
-    // 7. SHIFT & CHECKLIST FILTER CONTROLS
+    // ---------- SHIFT / FILTER ----------
     function setShift(shiftName) {
       currentShift = shiftName;
       const amBtn = document.getElementById('shift-am-btn');
       const pmBtn = document.getElementById('shift-pm-btn');
-
-      if (shiftName === 'AM Shift') {
-        amBtn.className = 'tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-sky-600 bg-sky-600 text-white cursor-pointer';
-        pmBtn.className = 'tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer';
-      } else {
-        pmBtn.className = 'tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-indigo-600 bg-indigo-600 text-white cursor-pointer';
-        amBtn.className = 'tap-btn py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 cursor-pointer';
-      }
+      const activeStyle = 'border-color: var(--btn-primary); background-color: var(--btn-primary); color: #0b1120;';
+      const inactiveStyle = 'border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-secondary);';
+      amBtn.style.cssText = shiftName === 'AM Shift' ? activeStyle : inactiveStyle;
+      pmBtn.style.cssText = shiftName === 'PM Shift' ? activeStyle : inactiveStyle;
     }
 
     function setChecklistFilter(mode) {
@@ -958,24 +750,21 @@
       const hallBtn = document.getElementById('view-hall-btn');
       const classWrapper = document.getElementById('classroom-items-wrapper');
       const countBadge = document.getElementById('checklist-count-badge');
-
       if (mode === 'all') {
-        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer';
-        hallBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        allBtn.style.cssText = 'background-color: var(--bg-card); color: var(--text-primary);';
+        hallBtn.style.cssText = 'color: var(--text-secondary);';
         classWrapper.classList.remove('hidden');
         countBadge.textContent = '16 Checkpoints';
       } else {
-        hallBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs cursor-pointer';
-        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        hallBtn.style.cssText = 'background-color: var(--bg-card); color: var(--text-primary);';
+        allBtn.style.cssText = 'color: var(--text-secondary);';
         classWrapper.classList.add('hidden');
         countBadge.textContent = '3 Hall Checkpoints';
       }
     }
 
     function resetFormAnswers(defaultVal = 'No') {
-      ALL_ITEMS.forEach(item => {
-        checklistAnswers[item.id] = defaultVal;
-      });
+      ALL_ITEMS.forEach(item => { checklistAnswers[item.id] = defaultVal; });
     }
 
     function setChecklistAnswer(itemId, value) {
@@ -983,22 +772,12 @@
       renderChecklist();
     }
 
-    function markAllYes() {
-      resetFormAnswers('Yes');
-      renderChecklist();
-      showToast('All checklist items marked YES.', 'info');
-    }
-
-    function markAllNo() {
-      resetFormAnswers('No');
-      renderChecklist();
-      showToast('All checklist items reset to NO.', 'info');
-    }
+    function markAllYes() { resetFormAnswers('Yes'); renderChecklist(); showToast('All checklist items marked YES.', 'info'); }
+    function markAllNo() { resetFormAnswers('No'); renderChecklist(); showToast('All checklist items reset to NO.', 'info'); }
 
     function renderChecklist() {
       const classGrid = document.getElementById('classroom-checklist-grid');
       const hallGrid = document.getElementById('hall-checklist-grid');
-
       classGrid.innerHTML = CLASSROOM_ITEMS.map((item, idx) => createChecklistItemCard(item, idx + 1)).join('');
       hallGrid.innerHTML = HALL_ITEMS.map((item, idx) => createChecklistItemCard(item, idx + 14)).join('');
     }
@@ -1006,46 +785,24 @@
     function createChecklistItemCard(item, number) {
       const val = checklistAnswers[item.id] || 'No';
       const isYes = val === 'Yes';
-
-      const yesClasses = isYes
-        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
-
-      const noClasses = !isYes
-        ? 'bg-red-600 text-white border-red-600 shadow-xs'
-        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
-
+      const yesStyle = isYes ? 'background-color: var(--accent-green); color: #0b1120; border-color: var(--accent-green);' : 'background-color: transparent; color: var(--text-secondary); border-color: var(--border-main);';
+      const noStyle = !isYes ? 'background-color: #f87171; color: #0b1120; border-color: #f87171;' : 'background-color: transparent; color: var(--text-secondary); border-color: var(--border-main);';
+      const cardBg = isYes ? 'var(--accent-green-bg)' : 'rgba(248,113,113,0.08)';
+      const cardBorder = isYes ? 'var(--accent-green)' : '#f87171';
       return `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${isYes ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'}">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border" style="border-color: ${cardBorder}; background-color: ${cardBg};">
           <div class="flex items-start gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-extrabold shrink-0 mt-0.5">
-              ${number}
-            </span>
-            <span class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
-              ${item.label}
-            </span>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 mt-0.5" style="background-color: var(--bg-input); color: var(--text-secondary);">${number}</span>
+            <span class="text-xs sm:text-sm font-semibold leading-snug" style="color: var(--text-primary);">${item.label}</span>
           </div>
           <div class="inline-flex rounded-xl overflow-hidden shrink-0 gap-1">
-            <button
-              type="button"
-              onclick="setChecklistAnswer('${item.id}', 'Yes')"
-              class="tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer ${yesClasses}"
-            >
-              Yes
-            </button>
-            <button
-              type="button"
-              onclick="setChecklistAnswer('${item.id}', 'No')"
-              class="tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer ${noClasses}"
-            >
-              No
-            </button>
+            <button type="button" onclick="setChecklistAnswer('${item.id}', 'Yes')" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer" style="${yesStyle}">Yes</button>
+            <button type="button" onclick="setChecklistAnswer('${item.id}', 'No')" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer" style="${noStyle}">No</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
-    // 8. SAVE, EDIT & PURGE CRUD LOGIC (ENFORCING OPS VS ADMIN RIGHTS)
+    // ---------- SAVE / EDIT / PURGE ----------
     function saveChecklistRecord() {
       const select = document.getElementById('location-select');
       const location = select.value;
@@ -1057,24 +814,14 @@
 
       const recordPayload = {
         id: editingLogId ? editingLogId : `LOG-${1000 + logs.length + Math.floor(Math.random() * 90)}`,
-        location,
-        locationType,
-        timestamp: lockedTimestamp || formatCustomTimestamp(new Date()),
-        shift: currentShift,
-        day,
-        eventType,
-        conductedBy,
-        filterMode: checklistFilter,
-        answers: { ...checklistAnswers },
-        remarks,
-        submittedBy: currentRole
+        location, locationType, timestamp: lockedTimestamp || formatCustomTimestamp(new Date()),
+        shift: currentShift, day, eventType, conductedBy, filterMode: checklistFilter,
+        answers: { ...checklistAnswers }, remarks, submittedBy: currentRole
       };
 
       if (editingLogId) {
         const idx = logs.findIndex(l => l.id === editingLogId);
-        if (idx !== -1) {
-          logs[idx] = recordPayload;
-        }
+        if (idx !== -1) logs[idx] = recordPayload;
         showToast(`Record ${editingLogId} updated by ADMIN.`, 'success');
         cancelEditMode();
       } else {
@@ -1084,40 +831,30 @@
         document.getElementById('remarks-input').value = '';
         renderChecklist();
       }
-
       saveLogsToStorage();
       renderLogsTable();
     }
 
     function startEditRecord(logId) {
-      if (currentRole !== 'ADMIN') {
-        showToast('Access Denied: Switch to ADMIN (PIN: 9999) to edit logs.', 'error');
-        return;
-      }
-
+      if (currentRole !== 'ADMIN') { showToast('Access Denied: Switch to ADMIN (PIN: 9999) to edit logs.', 'error'); return; }
       const target = logs.find(l => l.id === logId);
       if (!target) return;
-
       editingLogId = logId;
       document.getElementById('location-select').value = target.location;
       lockedTimestamp = target.timestamp;
       document.getElementById('scan-timestamp-display').textContent = target.timestamp;
       document.getElementById('qr-sticker-label').textContent = target.location;
-
       setShift(target.shift);
       document.getElementById('day-select').value = target.day;
       document.getElementById('event-type-select').value = target.eventType;
       document.getElementById('conducted-by-input').value = target.conductedBy;
       document.getElementById('remarks-input').value = target.remarks || '';
-
       setChecklistFilter(target.filterMode || 'all');
       checklistAnswers = { ...target.answers };
       renderChecklist();
-
       document.getElementById('edit-banner').classList.remove('hidden');
       document.getElementById('edit-record-label').textContent = `${target.id} (${target.location})`;
       document.getElementById('save-btn-text').textContent = 'UPDATE RECORD (ADMIN)';
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`Loaded ${logId} for ADMIN editing.`, 'info');
     }
@@ -1133,191 +870,105 @@
     }
 
     function requestDeleteSingle(logId) {
-      if (currentRole !== 'ADMIN') {
-        showToast('Access Denied: OPS cannot delete records.', 'error');
-        return;
-      }
-
-      openConfirmModal(
-        'Purge Single Inspection Log',
-        `Are you sure you want to permanently delete record ${logId}? Only ADMIN has purge rights.`,
-        () => {
-          logs = logs.filter(l => l.id !== logId);
-          if (editingLogId === logId) cancelEditMode();
-          saveLogsToStorage();
-          renderLogsTable();
-          showToast(`Record ${logId} purged.`, 'success');
-        }
-      );
+      if (currentRole !== 'ADMIN') { showToast('Access Denied: OPS cannot delete records.', 'error'); return; }
+      openConfirmModal('Purge Single Inspection Log', `Are you sure you want to permanently delete record ${logId}? Only ADMIN has purge rights.`, () => {
+        logs = logs.filter(l => l.id !== logId);
+        if (editingLogId === logId) cancelEditMode();
+        saveLogsToStorage(); renderLogsTable();
+        showToast(`Record ${logId} purged.`, 'success');
+      });
     }
 
     function requestPurgeAll() {
-      if (currentRole !== 'ADMIN') {
-        showToast('Access Denied: OPS cannot purge database logs.', 'error');
-        return;
-      }
-
-      openConfirmModal(
-        'PURGE ALL INSPECTION LOGS',
-        'This will permanently clear all submitted inspection logs from the prototype table. Proceed?',
-        () => {
-          logs = [];
-          cancelEditMode();
-          saveLogsToStorage();
-          renderLogsTable();
-          showToast('All inspection logs purged by ADMIN.', 'success');
-        }
-      );
+      if (currentRole !== 'ADMIN') { showToast('Access Denied: OPS cannot purge database logs.', 'error'); return; }
+      openConfirmModal('PURGE ALL INSPECTION LOGS', 'This will permanently clear all submitted inspection logs from the prototype table. Proceed?', () => {
+        logs = []; cancelEditMode(); saveLogsToStorage(); renderLogsTable();
+        showToast('All inspection logs purged by ADMIN.', 'success');
+      });
     }
 
     function resetDemoData() {
-      logs = getDefaultSampleLogs();
-      cancelEditMode();
-      saveLogsToStorage();
-      renderLogsTable();
+      logs = getDefaultSampleLogs(); cancelEditMode(); saveLogsToStorage(); renderLogsTable();
       showToast('Sample demo records restored.', 'info');
     }
 
-    // 9. RENDER LOGS TABLE
+    // ---------- RENDER LOGS TABLE ----------
     function renderLogsTable() {
       const tbody = document.getElementById('logs-tbody');
       const countEl = document.getElementById('logs-count');
       countEl.textContent = logs.length;
-
       if (logs.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-8 text-center text-xs text-slate-400">
-              No inspection logs recorded yet. Complete the checklist above and click <strong>SAVE CHECKLIST RECORD</strong>.
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs" style="color: var(--text-secondary);">No inspection logs recorded yet. Complete the checklist above and click <strong>SAVE CHECKLIST RECORD</strong>.</td></tr>`;
         return;
       }
-
       const isAdmin = currentRole === 'ADMIN';
-
-      tbody.innerHTML = logs
-        .map(log => {
-          const items = log.filterMode === 'hall' ? HALL_ITEMS : ALL_ITEMS;
-          const yesCount = items.filter(i => log.answers[i.id] === 'Yes').length;
-          const allPassed = yesCount === items.length;
-
-          const scoreBadge = allPassed
-            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">${yesCount}/${items.length} YES</span>`
-            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">${yesCount}/${items.length} YES</span>`;
-
-          const adminControls = isAdmin
-            ? `
-              <button
-                onclick="startEditRecord('${log.id}')"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 cursor-pointer"
-              >
-                Edit
-              </button>
-              <button
-                onclick="requestDeleteSingle('${log.id}')"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 cursor-pointer"
-              >
-                Purge
-              </button>
-            `
-            : `
-              <button
-                disabled
-                title="Switch to ADMIN (PIN: 9999) to Edit"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-              >
-                Edit
-              </button>
-              <button
-                disabled
-                title="Switch to ADMIN (PIN: 9999) to Purge"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-              >
-                Del
-              </button>
-            `;
-
-          return `
-            <tr class="hover:bg-slate-50/80 transition">
-              <td class="py-3.5 px-3 align-top">
-                <div class="font-extrabold text-slate-900">${escapeHtml(log.location)}</div>
-                <div class="text-[11px] text-slate-400 font-medium">${escapeHtml(log.id)} • by ${escapeHtml(log.submittedBy)}</div>
-              </td>
-              <td class="py-3.5 px-3 align-top">
-                <div class="text-xs font-bold text-slate-800">${escapeHtml(log.timestamp)}</div>
-                <div class="text-[11px] text-slate-500">${escapeHtml(log.day)}</div>
-              </td>
-              <td class="py-3.5 px-3 align-top">
-                <div class="flex flex-wrap items-center gap-1 mb-1">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">${escapeHtml(log.shift)}</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">${escapeHtml(log.eventType)}</span>
-                </div>
-                <div class="text-xs text-slate-600">${escapeHtml(log.conductedBy)}</div>
-                ${log.remarks ? `<div class="text-[11px] italic text-slate-500 mt-0.5">"${escapeHtml(log.remarks)}"</div>` : ''}
-              </td>
-              <td class="py-3.5 px-3 align-top">
-                ${scoreBadge}
-              </td>
-              <td class="py-3.5 px-3 align-top text-right">
-                <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
-                  <button
-                    onclick="printSingleLogOnePage('${log.id}')"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-700 cursor-pointer"
-                  >
-                    Print 1P
-                  </button>
-                  ${adminControls}
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
+      tbody.innerHTML = logs.map(log => {
+        const items = log.filterMode === 'hall' ? HALL_ITEMS : ALL_ITEMS;
+        const yesCount = items.filter(i => log.answers[i.id] === 'Yes').length;
+        const allPassed = yesCount === items.length;
+        const scoreBadge = allPassed
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background-color: var(--accent-green-bg); color: var(--accent-green);">${yesCount}/${items.length} YES</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold" style="background-color: rgba(251,191,36,0.12); color: #fcd34d;">${yesCount}/${items.length} YES</span>`;
+        const adminControls = isAdmin
+          ? `<button onclick="startEditRecord('${log.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background-color: rgba(129,140,248,0.12); color: #a5b4fc; border: 1px solid var(--border-main);">Edit</button>
+             <button onclick="requestDeleteSingle('${log.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background-color: rgba(248,113,113,0.12); color: #fca5a5; border: 1px solid var(--border-main);">Purge</button>`
+          : `<button disabled title="Switch to ADMIN (PIN: 9999) to Edit" class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed" style="background-color: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-main);">Edit</button>
+             <button disabled title="Switch to ADMIN (PIN: 9999) to Purge" class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed" style="background-color: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-main);">Del</button>`;
+        return `<tr class="transition" style="border-color: var(--border-main);">
+          <td class="py-3.5 px-3 align-top">
+            <div class="font-extrabold" style="color: var(--text-primary);">${escapeHtml(log.location)}</div>
+            <div class="text-[11px] font-medium" style="color: var(--text-secondary);">${escapeHtml(log.id)} • by ${escapeHtml(log.submittedBy)}</div>
+          </td>
+          <td class="py-3.5 px-3 align-top">
+            <div class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(log.timestamp)}</div>
+            <div class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(log.day)}</div>
+          </td>
+          <td class="py-3.5 px-3 align-top">
+            <div class="flex flex-wrap items-center gap-1 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold" style="background-color: var(--accent-blue-bg); color: var(--accent-blue);">${escapeHtml(log.shift)}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold" style="background-color: var(--bg-input); color: var(--text-secondary);">${escapeHtml(log.eventType)}</span>
+            </div>
+            <div class="text-xs" style="color: var(--text-secondary);">${escapeHtml(log.conductedBy)}</div>
+            ${log.remarks ? `<div class="text-[11px] italic mt-0.5" style="color: var(--text-secondary);">"${escapeHtml(log.remarks)}"</div>` : ''}
+          </td>
+          <td class="py-3.5 px-3 align-top">${scoreBadge}</td>
+          <td class="py-3.5 px-3 align-top text-right">
+            <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
+              <button onclick="printSingleLogOnePage('${log.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background-color: var(--btn-primary); color: #0b1120;">Print 1P</button>
+              ${adminControls}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
-    // 10. ROLE & PIN GATE LOGIC (OPS vs ADMIN)
+    // ---------- ROLE / PIN ----------
     function openPinModal(role) {
-      if (role === currentRole) {
-        showToast(`Already active in ${role} mode.`, 'info');
-        return;
-      }
+      if (role === currentRole) { showToast(`Already active in ${role} mode.`, 'info'); return; }
       targetPinRole = role;
       const expectedPin = role === 'ADMIN' ? '9999' : '1111';
       document.getElementById('pin-modal-title').textContent = `Switch to ${role} Role`;
-      document.getElementById('pin-modal-desc').textContent =
-        role === 'ADMIN'
-          ? 'ADMIN unlocks Edit & Purge rights (READ, WRITE, EXECUTE, PURGE).'
-          : 'OPS restricts Edit & Purge rights (READ, WRITE, EXECUTE only).';
+      document.getElementById('pin-modal-desc').textContent = role === 'ADMIN'
+        ? 'ADMIN unlocks Edit & Purge rights (READ, WRITE, EXECUTE, PURGE).'
+        : 'OPS restricts Edit & Purge rights (READ, WRITE, EXECUTE only).';
       document.getElementById('quick-pin-hint').textContent = expectedPin;
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-error').classList.add('hidden');
       document.getElementById('pin-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('pin-input').focus(), 50);
     }
-
-    function closePinModal() {
-      document.getElementById('pin-modal').classList.add('hidden');
-    }
-
+    function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); }
     function quickDemoFillPin() {
       document.getElementById('pin-input').value = targetPinRole === 'ADMIN' ? '9999' : '1111';
       verifyPinSubmit();
     }
-
     function verifyPinSubmit() {
       const entered = document.getElementById('pin-input').value.trim();
       const expected = targetPinRole === 'ADMIN' ? '9999' : '1111';
-
       if (entered === expected) {
         currentRole = targetPinRole;
-        if (currentRole === 'OPS' && editingLogId) {
-          cancelEditMode();
-        }
-        updateRoleUI();
-        renderLogsTable();
-        closePinModal();
+        if (currentRole === 'OPS' && editingLogId) cancelEditMode();
+        updateRoleUI(); renderLogsTable(); closePinModal();
         showToast(`Switched to ${currentRole} Role!`, 'success');
       } else {
         document.getElementById('pin-error').classList.remove('hidden');
@@ -1331,276 +982,152 @@
       const adminBtn = document.getElementById('btn-role-admin');
       const permText = document.getElementById('role-permissions-text');
       const purgeAllBtn = document.getElementById('purge-all-btn');
-
       if (currentRole === 'ADMIN') {
         badge.textContent = 'ADMIN';
-        badge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-400/30';
-        dot.className = 'w-2 h-2 rounded-full bg-indigo-400';
-
-        adminBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-indigo-600 text-white';
-        opsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-700 text-slate-300 hover:bg-slate-600';
-
-        permText.innerHTML = `
-          <span class="font-semibold text-indigo-400">ADMIN Rights:</span>
-          <span>READ • WRITE • EXECUTE • <span class="text-emerald-400 font-semibold">EDIT &amp; PURGE UNLOCKED</span></span>
-        `;
+        badge.style.cssText = 'background-color: rgba(129,140,248,0.2); color: #a5b4fc; border: 1px solid var(--border-main); font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;';
+        dot.style.backgroundColor = '#818cf8';
+        adminBtn.style.cssText = 'background-color: #818cf8; color: #0b1120; font-weight:700; padding:6px 10px; border-radius:8px; font-size:12px;';
+        opsBtn.style.cssText = 'background-color: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-main); font-weight:700; padding:6px 10px; border-radius:8px; font-size:12px;';
+        permText.innerHTML = `<span class="font-semibold" style="color:#a5b4fc;">ADMIN Rights:</span><span style="color:var(--text-secondary);">READ • WRITE • EXECUTE • <span style="color:var(--accent-green); font-weight:600;">EDIT &amp; PURGE UNLOCKED</span></span>`;
         purgeAllBtn.disabled = false;
       } else {
         badge.textContent = 'OPS';
-        badge.className = 'text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30';
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-
-        opsBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white';
-        adminBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-700 text-slate-300 hover:bg-slate-600';
-
-        permText.innerHTML = `
-          <span class="font-semibold text-sky-400">OPS Rights:</span>
-          <span>READ • WRITE • EXECUTE (Submit, View, Print 1-Page, Export CSV) — <span class="text-rose-400 font-semibold">Edit &amp; Purge Locked</span></span>
-        `;
+        badge.style.cssText = 'background-color: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--border-main); font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;';
+        dot.style.backgroundColor = 'var(--accent-blue)';
+        opsBtn.style.cssText = 'background-color: var(--btn-primary); color: #0b1120; font-weight:700; padding:6px 10px; border-radius:8px; font-size:12px;';
+        adminBtn.style.cssText = 'background-color: var(--bg-input); color: var(--text-secondary); border: 1px solid var(--border-main); font-weight:700; padding:6px 10px; border-radius:8px; font-size:12px;';
+        permText.innerHTML = `<span class="font-semibold" style="color:var(--accent-blue);">OPS Rights:</span><span style="color:var(--text-secondary);">READ • WRITE • EXECUTE (Submit, View, Print 1-Page, Export CSV) — <span style="color:#f87171; font-weight:600;">Edit &amp; Purge Locked</span></span>`;
         purgeAllBtn.disabled = true;
       }
     }
 
-    // 11. CSV EXPORT & 1-PAGE PRINT / PDF ENGINE
+    // ---------- CSV ----------
     function exportLogsToCSV() {
-      if (logs.length === 0) {
-        showToast('No logs available to export.', 'error');
-        return;
-      }
-
-      const headers = [
-        'Log ID',
-        'Location',
-        'QR Scan Timestamp',
-        'Shift',
-        'Day',
-        'Category',
-        'Time & Conducted By',
-        'Submitted By',
-        ...ALL_ITEMS.map(i => i.label),
-        'Remarks'
-      ];
-
-      const escapeCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
-
-      const rows = logs.map(log => [
-        log.id,
-        log.location,
-        log.timestamp,
-        log.shift,
-        log.day,
-        log.eventType,
-        log.conductedBy,
-        log.submittedBy,
-        ...ALL_ITEMS.map(i => log.answers[i.id] || 'No'),
-        log.remarks || ''
-      ]);
-
-      const csvContent = [headers.map(escapeCsv).join(','), ...rows.map(r => r.map(escapeCsv).join(','))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      if (logs.length === 0) { showToast('No logs available to export.', 'error'); return; }
+      const headers = ['Log ID','Location','QR Scan Timestamp','Shift','Day','Category','Time & Conducted By','Submitted By',...ALL_ITEMS.map(i=>i.label),'Remarks'];
+      const escapeCsv = val => `"${String(val??'').replace(/"/g,'""')}"`;
+      const rows = logs.map(log => [log.id,log.location,log.timestamp,log.shift,log.day,log.eventType,log.conductedBy,log.submittedBy,...ALL_ITEMS.map(i=>log.answers[i.id]||'No'),log.remarks||'']);
+      const csvContent = [headers.map(escapeCsv).join(','),...rows.map(r=>r.map(escapeCsv).join(','))].join('\n');
+      const blob = new Blob([csvContent],{type:'text/csv;charset=utf-8;'});
       const url = URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `Facility_Checklist_Logs_${new Date().toISOString().slice(0, 10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
+      const link = document.createElement('a'); link.href=url; link.setAttribute('download',`Facility_Checklist_Logs_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
       showToast(`Exported ${logs.length} logs to CSV!`, 'success');
     }
 
+    // ---------- PRINT ----------
     function printCurrentDraftOnePage() {
       const select = document.getElementById('location-select');
       const draftRecord = {
-        id: editingLogId || 'DRAFT-PREVIEW',
-        location: select.value,
-        timestamp: lockedTimestamp || formatCustomTimestamp(new Date()),
-        shift: currentShift,
-        day: document.getElementById('day-select').value,
-        eventType: document.getElementById('event-type-select').value,
+        id: editingLogId || 'DRAFT-PREVIEW', location: select.value,
+        timestamp: lockedTimestamp || formatCustomTimestamp(new Date()), shift: currentShift,
+        day: document.getElementById('day-select').value, eventType: document.getElementById('event-type-select').value,
         conductedBy: document.getElementById('conducted-by-input').value.trim() || 'Not Specified',
-        filterMode: checklistFilter,
-        answers: { ...checklistAnswers },
-        remarks: document.getElementById('remarks-input').value.trim(),
-        submittedBy: currentRole
+        filterMode: checklistFilter, answers: { ...checklistAnswers },
+        remarks: document.getElementById('remarks-input').value.trim(), submittedBy: currentRole
       };
-
       renderSingleRecordPrintSheet(draftRecord);
       setTimeout(() => window.print(), 100);
     }
-
     function printSingleLogOnePage(logId) {
       const record = logs.find(l => l.id === logId);
       if (!record) return;
       renderSingleRecordPrintSheet(record);
       setTimeout(() => window.print(), 100);
     }
-
     function renderSingleRecordPrintSheet(record) {
       const itemsToRender = record.filterMode === 'hall' ? HALL_ITEMS : ALL_ITEMS;
       const yesCount = itemsToRender.filter(i => record.answers[i.id] === 'Yes').length;
-
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
-        <div style="border: 1.5px solid #0f172a; padding: 12px; border-radius: 6px; font-family: Inter, sans-serif;">
-          <!-- Header -->
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px;">
-            <div>
-              <div style="font-size: 15px; font-weight: 800; text-transform: uppercase;">Facility &amp; Classroom Inspection Report</div>
-              <div style="font-size: 10px; color: #475569;">QR-Verified Readiness Checklist • Single-Page A4 Official Record</div>
-            </div>
-            <div style="text-align: right;">
-              <div style="font-size: 12px; font-weight: 800;">${escapeHtml(record.id)}</div>
-              <div style="font-size: 10px;">Score: <strong>${yesCount}/${itemsToRender.length} YES</strong></div>
-            </div>
+        <div style="border:1.5px solid #0f172a; padding:12px; border-radius:6px; font-family:Inter,sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+            <div><div style="font-size:15px; font-weight:800; text-transform:uppercase;">Facility &amp; Classroom Inspection Report</div><div style="font-size:10px; color:#475569;">QR-Verified Readiness Checklist • Single-Page A4 Official Record</div></div>
+            <div style="text-align:right;"><div style="font-size:12px; font-weight:800;">${escapeHtml(record.id)}</div><div style="font-size:10px;">Score: <strong>${yesCount}/${itemsToRender.length} YES</strong></div></div>
           </div>
-
-          <!-- Metadata Grid -->
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5px;">
-            <tr>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; width: 25%; background: #f8fafc;"><strong>Location Unit:</strong></td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; width: 25%; font-weight: 700;">${escapeHtml(record.location)}</td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; width: 25%; background: #f8fafc;"><strong>QR Scan Time:</strong></td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; width: 25%; font-weight: 700;">${escapeHtml(record.timestamp)}</td>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Shift &amp; Day:</strong></td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${escapeHtml(record.shift)} (${escapeHtml(record.day)})</td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Category:</strong></td>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px;">${escapeHtml(record.eventType)}</td>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #cbd5e1; padding: 5px 8px; background: #f8fafc;"><strong>Time / Conducted By:</strong></td>
-              <td colspan="3" style="border: 1px solid #cbd5e1; padding: 5px 8px;">${escapeHtml(record.conductedBy)}</td>
-            </tr>
+          <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10.5px;">
+            <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; width:25%; background:#f8fafc;"><strong>Location Unit:</strong></td><td style="border:1px solid #cbd5e1; padding:5px 8px; width:25%; font-weight:700;">${escapeHtml(record.location)}</td><td style="border:1px solid #cbd5e1; padding:5px 8px; width:25%; background:#f8fafc;"><strong>QR Scan Time:</strong></td><td style="border:1px solid #cbd5e1; padding:5px 8px; width:25%; font-weight:700;">${escapeHtml(record.timestamp)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; background:#f8fafc;"><strong>Shift &amp; Day:</strong></td><td style="border:1px solid #cbd5e1; padding:5px 8px;">${escapeHtml(record.shift)} (${escapeHtml(record.day)})</td><td style="border:1px solid #cbd5e1; padding:5px 8px; background:#f8fafc;"><strong>Category:</strong></td><td style="border:1px solid #cbd5e1; padding:5px 8px;">${escapeHtml(record.eventType)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:5px 8px; background:#f8fafc;"><strong>Time / Conducted By:</strong></td><td colspan="3" style="border:1px solid #cbd5e1; padding:5px 8px;">${escapeHtml(record.conductedBy)}</td></tr>
           </table>
-
-          <!-- Checklist Table (Compact Fit to 1 Page) -->
-          <table style="width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px;">
-            <thead>
-              <tr style="background: #0f172a; color: #ffffff;">
-                <th style="border: 1px solid #0f172a; padding: 5px 8px; text-align: left; width: 8%;">#</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 8px; text-align: left; width: 72%;">Inspection Checkpoint</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 8px; text-align: center; width: 20%;">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${itemsToRender
-                .map((item, idx) => {
-                  const ans = record.answers[item.id] || 'No';
-                  const bg = ans === 'Yes' ? '#ecfdf5' : '#fef2f2';
-                  const color = ans === 'Yes' ? '#065f46' : '#b91c1c';
-                  return `
-                    <tr>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 8px; text-align: center;">${idx + 1}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 8px;">${escapeHtml(item.label)}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 8px; text-align: center; font-weight: 800; background: ${bg}; color: ${color};">
-                        ${ans.toUpperCase()}
-                      </td>
-                    </tr>
-                  `;
-                })
-                .join('')}
-            </tbody>
+          <table style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:10px;">
+            <thead><tr style="background:#0f172a; color:#fff;"><th style="border:1px solid #0f172a; padding:5px 8px; text-align:left; width:8%;">#</th><th style="border:1px solid #0f172a; padding:5px 8px; text-align:left; width:72%;">Inspection Checkpoint</th><th style="border:1px solid #0f172a; padding:5px 8px; text-align:center; width:20%;">Status</th></tr></thead>
+            <tbody>${itemsToRender.map((item, idx) => { const ans = record.answers[item.id] || 'No'; const bg = ans==='Yes'?'#ecfdf5':'#fef2f2'; const color = ans==='Yes'?'#065f46':'#b91c1c'; return `<tr><td style="border:1px solid #cbd5e1; padding:4px 8px; text-align:center;">${idx+1}</td><td style="border:1px solid #cbd5e1; padding:4px 8px;">${escapeHtml(item.label)}</td><td style="border:1px solid #cbd5e1; padding:4px 8px; text-align:center; font-weight:800; background:${bg}; color:${color};">${ans.toUpperCase()}</td></tr>`; }).join('')}</tbody>
           </table>
-
-          <!-- Remarks & Sign-Off -->
-          <div style="border: 1px solid #cbd5e1; padding: 6px 8px; margin-bottom: 12px; background: #f8fafc;">
-            <strong>Remarks / Notes:</strong> ${escapeHtml(record.remarks || 'None')}
-          </div>
-
-          <div style="display: flex; justify-content: space-between; font-size: 10px; padding-top: 8px;">
-            <div>Checked By Role: <strong>${escapeHtml(record.submittedBy)}</strong></div>
-            <div>Supervisor Verification: ___________________________</div>
-            <div>Printed: ${formatCustomTimestamp(new Date())}</div>
-          </div>
-        </div>
-      `;
+          <div style="border:1px solid #cbd5e1; padding:6px 8px; margin-bottom:12px; background:#f8fafc;"><strong>Remarks / Notes:</strong> ${escapeHtml(record.remarks||'None')}</div>
+          <div style="display:flex; justify-content:space-between; font-size:10px; padding-top:8px;"><div>Checked By Role: <strong>${escapeHtml(record.submittedBy)}</strong></div><div>Supervisor Verification: ___________________________</div><div>Printed: ${formatCustomTimestamp(new Date())}</div></div>
+        </div>`;
     }
-
     function printShiftSummaryOnePage() {
-      if (logs.length === 0) {
-        showToast('No logs available to print.', 'error');
-        return;
-      }
-
+      if (logs.length === 0) { showToast('No logs available to print.', 'error'); return; }
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
-        <div style="border: 1.5px solid #0f172a; padding: 12px; border-radius: 6px; font-family: Inter, sans-serif;">
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px;">
-            <div>
-              <div style="font-size: 15px; font-weight: 800; text-transform: uppercase;">Facility Operations — Shift Summary Report</div>
-              <div style="font-size: 10px; color: #475569;">All Logged Rooms &amp; Halls • Fit to 1 A4 Page</div>
-            </div>
-            <div style="text-align: right; font-size: 10px;">
-              <div>Total Records: <strong>${logs.length}</strong></div>
-              <div>Generated: ${formatCustomTimestamp(new Date())}</div>
-            </div>
+        <div style="border:1.5px solid #0f172a; padding:12px; border-radius:6px; font-family:Inter,sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+            <div><div style="font-size:15px; font-weight:800; text-transform:uppercase;">Facility Operations — Shift Summary Report</div><div style="font-size:10px; color:#475569;">All Logged Rooms &amp; Halls • Fit to 1 A4 Page</div></div>
+            <div style="text-align:right; font-size:10px;"><div>Total Records: <strong>${logs.length}</strong></div><div>Generated: ${formatCustomTimestamp(new Date())}</div></div>
           </div>
-
-          <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
-            <thead>
-              <tr style="background: #0f172a; color: #ffffff;">
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">ID</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">Location</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">QR Timestamp</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">Shift / Day</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">Schedule / Conducted By</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: center;">Result</th>
-                <th style="border: 1px solid #0f172a; padding: 5px 6px; text-align: left;">Remarks</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${logs
-                .map(log => {
-                  const items = log.filterMode === 'hall' ? HALL_ITEMS : ALL_ITEMS;
-                  const yes = items.filter(i => log.answers[i.id] === 'Yes').length;
-                  return `
-                    <tr>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px; font-weight: 700;">${escapeHtml(log.id)}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px; font-weight: 700;">${escapeHtml(log.location)}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">${escapeHtml(log.timestamp)}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">${escapeHtml(log.shift)} (${escapeHtml(log.day)})</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">${escapeHtml(log.eventType)} — ${escapeHtml(log.conductedBy)}</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; font-weight: 800;">${yes}/${items.length} YES</td>
-                      <td style="border: 1px solid #cbd5e1; padding: 4px 6px;">${escapeHtml(log.remarks || '-')}</td>
-                    </tr>
-                  `;
-                })
-                .join('')}
-            </tbody>
+          <table style="width:100%; border-collapse:collapse; font-size:10px;">
+            <thead><tr style="background:#0f172a; color:#fff;"><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">ID</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">Location</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">QR Timestamp</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">Shift / Day</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">Schedule / Conducted By</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:center;">Result</th><th style="border:1px solid #0f172a; padding:5px 6px; text-align:left;">Remarks</th></tr></thead>
+            <tbody>${logs.map(log => { const items = log.filterMode==='hall'?HALL_ITEMS:ALL_ITEMS; const yes = items.filter(i=>log.answers[i.id]==='Yes').length; return `<tr><td style="border:1px solid #cbd5e1; padding:4px 6px; font-weight:700;">${escapeHtml(log.id)}</td><td style="border:1px solid #cbd5e1; padding:4px 6px; font-weight:700;">${escapeHtml(log.location)}</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">${escapeHtml(log.timestamp)}</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">${escapeHtml(log.shift)} (${escapeHtml(log.day)})</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">${escapeHtml(log.eventType)} — ${escapeHtml(log.conductedBy)}</td><td style="border:1px solid #cbd5e1; padding:4px 6px; text-align:center; font-weight:800;">${yes}/${items.length} YES</td><td style="border:1px solid #cbd5e1; padding:4px 6px;">${escapeHtml(log.remarks||'-')}</td></tr>`; }).join('')}</tbody>
           </table>
-        </div>
-      `;
-
+        </div>`;
       setTimeout(() => window.print(), 100);
     }
 
-    // 12. MODALS & TOAST HELPERS
-    function toggleBlueprintModal(show) {
-      const modal = document.getElementById('blueprint-modal');
-      if (show) modal.classList.remove('hidden');
-      else modal.classList.add('hidden');
+    // ---------- COMMENTS ----------
+    function submitComment() {
+      const name = document.getElementById('comment-name').value.trim() || 'Anonymous';
+      const role = document.getElementById('comment-role').value;
+      const text = document.getElementById('comment-text').value.trim();
+      if (!text) { showToast('Please write a comment before submitting.', 'error'); return; }
+      const comment = { id: Date.now(), name, role, text, timestamp: formatCustomTimestamp(new Date()) };
+      comments.unshift(comment);
+      saveCommentsToStorage();
+      renderComments();
+      document.getElementById('comment-text').value = '';
+      document.getElementById('comment-name').value = '';
+      showToast('Comment submitted. Thank you for your feedback!', 'success');
     }
 
+    function renderComments() {
+      const list = document.getElementById('comment-list');
+      const countEl = document.getElementById('comment-count');
+      countEl.textContent = `${comments.length} comment${comments.length !== 1 ? 's' : ''}`;
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-secondary);">No comments yet. Be the first to share your thoughts!</p>`;
+        return;
+      }
+      list.innerHTML = comments.map(c => `
+        <div class="p-3 rounded-xl border" style="background-color: var(--bg-input); border-color: var(--border-main);">
+          <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold" style="color: var(--text-primary);">${escapeHtml(c.name)}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-blue-bg); color: var(--accent-blue);">${escapeHtml(c.role)}</span>
+            </div>
+            <span class="text-[10px]" style="color: var(--text-secondary);">${escapeHtml(c.timestamp)}</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------- MODALS & TOAST ----------
+    function toggleBlueprintModal(show) {
+      document.getElementById('blueprint-modal').classList.toggle('hidden', !show);
+    }
     function openConfirmModal(title, message, onConfirm) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-message').textContent = message;
       pendingConfirmCallback = onConfirm;
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
-
     function closeConfirmModal() {
       pendingConfirmCallback = null;
       document.getElementById('confirm-modal').classList.add('hidden');
     }
-
     document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
-      if (typeof pendingConfirmCallback === 'function') {
-        pendingConfirmCallback();
-      }
+      if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
       closeConfirmModal();
     });
 
@@ -1608,26 +1135,19 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = {
-        success: 'bg-emerald-900 text-white border-emerald-700',
-        error: 'bg-rose-900 text-white border-rose-700',
-        info: 'bg-slate-900 text-white border-slate-700'
+        success: 'background-color: #059669; color: #fff; border-color: #047857;',
+        error: 'background-color: #dc2626; color: #fff; border-color: #b91c1c;',
+        info: 'background-color: #1e293b; color: #fff; border-color: #334155;'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-bold transition-all ${colors[type] || colors.info}`;
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-bold transition-all';
+      toast.style.cssText = colors[type] || colors.info;
       toast.textContent = message;
       container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 250);
-      }, 2800);
+      setTimeout(() => { toast.style.opacity='0'; setTimeout(()=>toast.remove(),250); }, 2800);
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
   </script>
 </body>

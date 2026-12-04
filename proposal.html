@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friday Changeover Proposal — Facility Operations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js for the Share Button -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-input: #1e293b;
+      --border-main: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-bg: rgba(56, 189, 248, 0.12);
+      --accent-green: #34d399;
+      --accent-green-bg: rgba(52, 211, 153, 0.12);
+      --header-bg: #0f172a;
+      --header-border: #1e293b;
+      --btn-primary: #0ea5e9;
+    }
+    html[data-theme="green"] {
+      --bg-page: #061a12;
+      --bg-card: #0b241a;
+      --bg-input: #143a2b;
+      --border-main: #2a5a44;
+      --text-primary: #e6f7ec;
+      --text-secondary: #7db99a;
+      --accent-blue: #6ee7b7;
+      --accent-blue-bg: rgba(110, 231, 183, 0.12);
+      --accent-green: #6ee7b7;
+      --accent-green-bg: rgba(110, 231, 183, 0.16);
+      --header-bg: #062318;
+      --header-border: #1a4a33;
+      --btn-primary: #10b981;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 1rem;
+    }
+    .input-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-main);
+      color: var(--text-primary);
+    }
+    .input-field::placeholder { color: var(--text-secondary); }
+    .input-field:focus { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+    .badge-blue { background-color: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid var(--border-main); }
+    .badge-green { background-color: var(--accent-green-bg); color: var(--accent-green); border: 1px solid var(--border-main); }
+    .badge-amber { background-color: rgba(251,191,36,0.12); color: #fcd34d; border: 1px solid var(--border-main); }
+    .tap-btn { transition: all 0.15s ease-in-out; user-select: none; }
+    .tap-btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 shadow-md" style="background-color: var(--header-bg); border-bottom: 1px solid var(--header-border);">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-blue-bg); border: 1px solid var(--border-main);">
+          <svg class="w-5 h-5" style="color: var(--accent-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">Friday Changeover Proposal</h1>
+          <p class="text-[11px]" style="color: var(--text-secondary);">Facility &amp; Classroom Operations</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <!-- NEW: SHARE QR BUTTON -->
+        <button onclick="toggleShareQr()" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5" style="background-color: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-main);">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
+          Share QR
+        </button>
+        <button id="theme-toggle" onclick="toggleTheme()" class="tap-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer" style="background-color: var(--bg-input); color: var(--accent-blue); border: 1px solid var(--border-main);">
+          <span id="theme-icon">🔵</span> <span id="theme-label">Blue</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- AUDIO READER BANNER -->
+    <section class="card p-4 flex flex-col sm:flex-row items-center justify-between gap-4" style="background: linear-gradient(90deg, rgba(56,189,248,0.1) 0%, rgba(52,211,153,0.1) 100%); border-color: var(--accent-blue);">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-blue-500/20 text-blue-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-extrabold" style="color: var(--text-primary);">Too tired to read? Let the app read it to you.</h2>
+          <p class="text-[11px]" style="color: var(--text-secondary);">Sit back, relax, and listen to the proposal while you enjoy your coffee.</p>
+        </div>
+      </div>
+      <button onclick="toggleSpeech()" id="speech-btn" class="tap-btn w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer shadow-sm flex items-center justify-center gap-2" style="background-color: var(--accent-blue); color: #0b1120;">
+        <svg id="speech-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span id="speech-btn-text">🔊 Listen to Proposal</span>
+      </button>
+    </section>
+
+    <!-- INTRO -->
+    <section class="card p-5 sm:p-6">
+      <span class="badge-amber inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg mb-3">Draft for Team Review</span>
+      <h2 class="text-lg sm:text-xl font-extrabold mb-2">What this is about</h2>
+      <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Every Friday, our L2 and L3 classrooms transform into prayer space and then back into classrooms. Right now this happens by memory and verbal coordination. This proposal is about giving that changeover a <strong style="color: var(--text-primary);">simple digital checklist</strong> — one record per Friday, one A4 page, so nothing gets missed and everyone knows what was done.
+      </p>
+      <p class="text-sm leading-relaxed mt-2" style="color: var(--text-secondary);">
+        It is <strong style="color: var(--text-primary);">not</strong> replacing the daily classroom checklist. It sits alongside it — used only for the Thursday-night setup and Friday-afternoon restore.
+      </p>
+    </section>
+
+    <!-- THE FLOW -->
+    <section class="card p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-extrabold mb-4">The Friday flow, in three stages</h2>
+
+      <div class="space-y-4">
+        <!-- Stage 1 -->
+        <div class="p-4 rounded-xl" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" style="background-color: var(--accent-blue); color: #0b1120;">1</span>
+            <h3 class="text-sm font-extrabold">Daily classroom mode (Mon–Sun, 8AM–10PM)</h3>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Classrooms are live teaching spaces. Tables, chairs, whiteboards, teacher desks in place. Partitions <strong style="color: var(--text-primary);">closed</strong> between classrooms and along corridors. Students in session.
+          </p>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="p-4 rounded-xl" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" style="background-color: #fbbf24; color: #0b1120;">2</span>
+            <h3 class="text-sm font-extrabold">SETUP — Thursday 10PM, after class dismisses</h3>
+          </div>
+          <ul class="text-xs space-y-1 leading-relaxed" style="color: var(--text-secondary);">
+            <li>• Push tables, chairs, whiteboards, teacher desks to the <strong style="color: var(--text-primary);">very front</strong> of each L2 and L3 classroom.</li>
+            <li>• Sweep and clear the floor.</li>
+            <li>• Open <strong style="color: var(--text-primary);">all partitions</strong> — both between classrooms and along corridors — so corridors become prayer overflow.</li>
+            <li>• Place large standing fans and air coolers near corridors.</li>
+            <li>• Shoe racks out at entrances (done Thursday AM shift).</li>
+            <li>• Cones at road sides near Army Entrance, Polyclinic, School, Mosque, and opposite HDB zebra crossing.</li>
+            <li>• Q-poles and barricades placed.</li>
+            <li>• Wuduk, toilets, PA, signage checked; fans on all floors; chairs arranged in Main Prayer Hall and MPH.</li>
+            <li>• L2 is female prayer space. L3 becomes female overflow <strong style="color: var(--text-primary);">after the first Friday session</strong> when L2 fills up.</li>
+            <li>• If needed, overflow extends to L4 and rooftop.</li>
+          </ul>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="p-4 rounded-xl" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" style="background-color: var(--accent-green); color: #0b1120;">3</span>
+            <h3 class="text-sm font-extrabold">RESTORE — Friday by 3PM</h3>
+          </div>
+          <ul class="text-xs space-y-1 leading-relaxed" style="color: var(--text-secondary);">
+            <li>• Collect cones and Q-poles / barricades.</li>
+            <li>• Bring shoe racks back in.</li>
+            <li>• Fold carpets.</li>
+            <li>• Close partitions (between classrooms and corridors).</li>
+            <li>• Return tables, chairs, whiteboards, teacher desks from the front to standard layout.</li>
+            <li>• Clean up. Classrooms ready for the next class by 3PM.</li>
+            <li>• Done by OPS only — about 4–5 people.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT HELPS -->
+    <section class="card p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-extrabold mb-3">Why a checklist helps</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl" style="background-color: var(--accent-green-bg); border: 1px solid var(--border-main);">
+          <p class="text-xs font-extrabold mb-1" style="color: var(--accent-green);">Nothing gets missed</p>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">Every setup and restore step is listed. No more relying on memory or verbal handover.</p>
+        </div>
+        <div class="p-3 rounded-xl" style="background-color: var(--accent-blue-bg); border: 1px solid var(--border-main);">
+          <p class="text-xs font-extrabold mb-1" style="color: var(--accent-blue);">One page per Friday</p>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">Setup and restore on a single A4 sheet — easy to print, file, or hand to management.</p>
+        </div>
+        <div class="p-3 rounded-xl" style="background-color: var(--accent-blue-bg); border: 1px solid var(--border-main);">
+          <p class="text-xs font-extrabold mb-1" style="color: var(--accent-blue);">Counts catch losses</p>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">Cones, poles, shoe racks counted out and counted back in. If something is missing, the report flags it.</p>
+        </div>
+        <div class="p-3 rounded-xl" style="background-color: var(--accent-green-bg); border: 1px solid var(--border-main);">
+          <p class="text-xs font-extrabold mb-1" style="color: var(--accent-green);">Clear timestamps</p>
+          <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">Setup started / done, prayer ended, restore started / done — recorded automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMED VS PENDING -->
+    <section class="card p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-extrabold mb-3">Confirmed vs. still to decide</h2>
+
+      <h3 class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-green);">✓ Confirmed</h3>
+      <ul class="text-xs space-y-1 mb-4 leading-relaxed" style="color: var(--text-secondary);">
+        <li>• L2 + L3 classrooms convert. L2 female prayer space, L3 female after first session.</li>
+        <li>• Both interior and corridor partitions open. Corridors become prayer overflow.</li>
+        <li>• Furniture pushed to the very front of classrooms when stowed.</li>
+        <li>• One log per Friday, covering setup and restore together.</li>
+        <li>• Restore done by OPS only, about 4–5 people.</li>
+        <li>• Counts below required are allowed but flagged red on the report.</li>
+        <li>• Management: Fikri, Riduan, Rafi, Mohmad, Takzim, Aishah. Part-time: Ammar, Syawal, Aqil, Bakhtiar, dzul.</li>
+      </ul>
+
+      <h3 class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: #fcd34d;">⏳ Still to decide</h3>
+      <ul class="text-xs space-y-1 leading-relaxed" style="color: var(--text-secondary);">
+        <li>• Exact counts for cones, Q-poles, barricades, shoe racks, and fans per floor.</li>
+        <li>• Whether L3 flip is a fixed clock time or triggered by OPS judgement when L2 is full.</li>
+        <li>• Whether L4 / rooftop overflow gets its own checklist section.</li>
+        <li>• Whether to show a "corridor overflow used: yes/no" line on the report.</li>
+        <li>• Whether shoe-rack Thursday AM deployment is its own mini-log or folded into setup.</li>
+        <li>• Whether Terawih also converts classrooms nightly (pending team confirmation).</li>
+        <li>• Whether the report should show prepared-by group (Management / Part-time) and restore crew names.</li>
+      </ul>
+    </section>
+
+    <!-- QUESTIONS FOR TEAM -->
+    <section class="card p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-extrabold mb-3">Questions for the team</h2>
+      <p class="text-xs mb-3" style="color: var(--text-secondary);">Please think about these — you can answer them in the comment box below.</p>
+      <ol class="text-xs space-y-1.5 leading-relaxed list-decimal pl-5" style="color: var(--text-secondary);">
+        <li>Cones / Q-poles / shoe racks / fans — can we get a count so the app knows what "required" means?</li>
+        <li>L3 flip: should it be a fixed time or whenever OPS sees L2 full?</li>
+        <li>Do L4 and rooftop need their own checklist, or just a simple "overflow opened" tick?</li>
+        <li>Should the report show when corridor overflow was used?</li>
+        <li>Thursday AM shoe racks — separate mini-log, or part of the Friday setup log?</li>
+        <li>Terawih — does it convert classrooms nightly like Friday, or only the permanent halls?</li>
+        <li>Should the Friday report show who prepared it and who did restore?</li>
+        <li>Anything else you think the checklist should include?</li>
+      </ol>
+    </section>
+
+    <!-- COMMENTS / FEEDBACK -->
+    <section class="card p-5 sm:p-6">
+      <div class="flex items-center gap-2 mb-3">
+        <svg class="w-5 h-5" style="color: var(--accent-blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+        </svg>
+        <h2 class="text-base sm:text-lg font-extrabold">Feedback &amp; Suggestions</h2>
+      </div>
+      <p class="text-xs mb-4" style="color: var(--text-secondary);">
+        Write your thoughts below. You can save it to this device, or hit <strong>Send via WhatsApp</strong> to send it straight to the team chat.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label for="name" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">Your Name</label>
+          <select id="name" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+            <option value="">— Select your name —</option>
+            <option>Fikri</option>
+            <option>Riduan</option>
+            <option>Rafi</option>
+            <option>Mohmad</option>
+            <option>Takzim</option>
+            <option>Aishah</option>
+            <option>Ammar</option>
+            <option>Syawal</option>
+            <option>Aqil</option>
+            <option>Bakhtiar</option>
+            <option>dzul</option>
+            <option>Anonymous</option>
+          </select>
+        </div>
+        <div>
+          <label for="group" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">Group</label>
+          <select id="group" class="input-field w-full rounded-xl px-3 py-2 text-sm">
+            <option value="Management">Management</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="comment" class="block text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">Your Comment / Suggestion</label>
+        <textarea id="comment" rows="3" placeholder="Write your feedback, suggestion, or concern here…" class="input-field w-full rounded-xl px-3 py-2 text-sm resize-y"></textarea>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <button onclick="submitComment()" class="tap-btn inline-flex items-center gap-2 font-bold text-sm py-2.5 px-5 rounded-xl cursor-pointer" style="background-color: var(--accent-blue); color: #0b1120;">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+          Save to Device
+        </button>
+        
+        <button onclick="sendViaWhatsApp()" class="tap-btn inline-flex items-center gap-2 font-bold text-sm py-2.5 px-5 rounded-xl cursor-pointer" style="background-color: #25D366; color: #fff;">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Send via WhatsApp
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between mt-4 border-t pt-3" style="border-color: var(--border-main);">
+        <span id="comment-count" class="text-xs" style="color: var(--text-secondary);">0 comments saved</span>
+        <button onclick="clearComments()" class="text-[10px] underline cursor-pointer" style="color: var(--text-secondary);">Clear local comments</button>
+      </div>
+
+      <div id="comment-list" class="mt-3 space-y-3 max-h-72 overflow-y-auto"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs py-4" style="color: var(--text-secondary);">
+      <p>Crafted by dzul art • Unofficial Draft for Operations Team Review</p>
+    </footer>
+  </main>
+
+  <!-- NEW: SHARE QR MODAL -->
+  <div id="share-qr-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border text-center relative" style="border-color: var(--border-main); background-color: var(--bg-card);">
+      <button onclick="toggleShareQr()" class="absolute top-3 right-3 p-1 rounded-lg cursor-pointer" style="color: var(--text-secondary);">✕</button>
+      <h3 class="text-base font-extrabold mb-1" style="color: var(--text-primary);">Scan to Share</h3>
+      <p class="text-xs mb-4" style="color: var(--text-secondary);">Point your phone camera here to open and share the proposal.</p>
+      
+      <div class="bg-white p-3 rounded-xl inline-block mx-auto mb-4 border border-slate-200 shadow-sm">
+        <div id="share-qr-container" class="w-40 h-40 flex items-center justify-center"></div>
+      </div>
+
+      <input id="share-url-input" type="text" readonly value="https://dzul1234-nojamasjid.github.io/draft/proposal.html" class="w-full rounded-xl border px-3 py-2 text-xs font-mono text-center focus:outline-none mb-3" style="border-color: var(--border-main); background-color: var(--bg-input); color: var(--text-primary);" onclick="this.select()" />
+      
+      <button onclick="copyShareUrl()" class="w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer" style="background-color: var(--accent-blue); color: #0b1120;">Copy Link</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= THEME =================
+    let currentTheme = 'blue';
+    function toggleTheme() {
+      currentTheme = currentTheme === 'blue' ? 'green' : 'blue';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      document.getElementById('theme-icon').textContent = currentTheme === 'blue' ? '🔵' : '🟢';
+      document.getElementById('theme-label').textContent = currentTheme === 'blue' ? 'Blue' : 'Green';
+      localStorage.setItem('changeover_theme', currentTheme);
+    }
+    (function restoreTheme() {
+      const saved = localStorage.getItem('changeover_theme');
+      if (saved === 'green') {
+        currentTheme = 'green';
+        document.documentElement.setAttribute('data-theme', 'green');
+        document.getElementById('theme-icon').textContent = '🟢';
+        document.getElementById('theme-label').textContent = 'Green';
+      }
+    })();
+
+    // ================= SHARE QR =================
+    const APP_URL = 'https://dzul1234-nojamasjid.github.io/draft/proposal.html';
+    let qrGenerated = false;
+
+    function toggleShareQr() {
+      const modal = document.getElementById('share-qr-modal');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        if (!qrGenerated && typeof QRCode !== 'undefined') {
+          new QRCode(document.getElementById('share-qr-container'), {
+            text: APP_URL,
+            width: 160, height: 160,
+            colorDark: '#0f172a', colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          qrGenerated = true;
+        }
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('share-url-input');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        navigator.clipboard.writeText(APP_URL);
+        alert('Link copied to clipboard!');
+      } catch (e) {
+        document.execCommand('copy');
+        alert('Link copied!');
+      }
+    }
+
+    // ================= TEXT TO SPEECH (READ ALOUD) =================
+    let isSpeaking = false;
+    let utterance = null;
+
+    function toggleSpeech() {
+      const btnText = document.getElementById('speech-btn-text');
+      const btnIcon = document.getElementById('speech-icon');
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        btnText.textContent = '🔊 Listen to Proposal';
+        btnIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+        return;
+      }
+
+      // Build the text from the page content
+      const textToRead = `
+        Welcome to the Friday Changeover Proposal for Facility and Classroom Operations.
+        Every Friday, our Level 2 and Level 3 classrooms transform into prayer space and then back into classrooms. 
+        Right now this happens by memory and verbal coordination. 
+        This proposal is about giving that changeover a simple digital checklist — one record per Friday, one A4 page, so nothing gets missed and everyone knows what was done.
+        It does not replace the daily classroom checklist. It sits alongside it — used only for the Thursday-night setup and Friday-afternoon restore.
+        Let's look at the flow in three stages.
+        Stage 1: Daily classroom mode. Classrooms are live teaching spaces. Tables, chairs, whiteboards, teacher desks in place. Partitions are closed between classrooms and along corridors. Students in session.
+        Stage 2: Setup on Thursday 10PM after class dismisses. Push furniture to the very front. Sweep and clear the floor. Open all partitions so corridors become prayer overflow. Place fans. Put out shoe racks, cones, and Q-poles. Check wuduk, toilets, PA, and signage. L2 is female prayer space, L3 becomes female overflow after the first session.
+        Stage 3: Restore on Friday by 3PM. Collect cones and poles. Bring shoe racks back in. Fold carpets. Close partitions. Return furniture to standard layout. Clean up. Done by OPS only, about 4 to 5 people.
+        Thank you for listening. Please leave your feedback in the comment section at the bottom of the page.
+      `;
+
+      utterance = new SpeechSynthesisUtterance(textToRead);
+      
+      // Try to find a good English voice (SG, UK, or US)
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v => v.lang.includes('en-SG')) || 
+                             voices.find(v => v.lang.includes('en-GB')) || 
+                             voices.find(v => v.lang.includes('en-US')) || 
+                             voices[0];
+      if (preferredVoice) utterance.voice = preferredVoice;
+      
+      utterance.rate = 0.95; // Slightly slower for easy listening
+      utterance.pitch = 1;
+
+      utterance.onend = function() {
+        isSpeaking = false;
+        btnText.textContent = '🔊 Listen to Proposal';
+        btnIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+      };
+
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      btnText.textContent = '⏹ Stop Reading';
+      btnIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />';
+    }
+
+    // ================= COMMENTS =================
+    const STORAGE_KEY = 'friday_changeover_comments_v2';
+    let comments = [];
+
+    function loadComments() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        comments = saved ? JSON.parse(saved) : [];
+      } catch (e) { comments = []; }
+    }
+
+    function saveComments() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comments)); } catch (e) {}
+    }
+
+    function formatTime(dateObj = new Date()) {
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mmm = months[dateObj.getMonth()];
+      const yyyy = dateObj.getFullYear();
+      let hours = dateObj.getHours();
+      const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12; hours = hours ? hours : 12;
+      return `${dd} ${mmm} ${yyyy}, ${String(hours).padStart(2,'0')}:${minutes} ${ampm}`;
+    }
+
+    function submitComment() {
+      const name = document.getElementById('name').value || 'Anonymous';
+      const group = document.getElementById('group').value;
+      const text = document.getElementById('comment').value.trim();
+      if (!text) { alert('Please write a comment before submitting.'); return; }
+      comments.unshift({
+        id: Date.now(),
+        name,
+        group,
+        text,
+        timestamp: formatTime()
+      });
+      saveComments();
+      renderComments();
+      document.getElementById('comment').value = '';
+    }
+
+    // NEW: Send via WhatsApp Function
+    function sendViaWhatsApp() {
+      const name = document.getElementById('name').value || 'Anonymous';
+      const group = document.getElementById('group').value;
+      const text = document.getElementById('comment').value.trim();
+      
+      if (!text) { 
+        alert('Please write a comment before sending.'); 
+        return; 
+      }
+
+      // Format the message nicely for WhatsApp
+      const message = `*Friday Changeover Proposal Feedback*\n\n*Name:* ${name}\n*Group:* ${group}\n*Comment:* ${text}`;
+      
+      // Encode it for a URL
+      const encodedMessage = encodeURIComponent(message);
+      
+      // Open WhatsApp with the prefilled text
+      // Using api.whatsapp.com allows them to choose which contact/group to send it to
+      window.open(`https://api.whatsapp.com/send?text=${encodedMessage}`, '_blank');
+    }
+
+    function clearComments() {
+      if(confirm('Are you sure you want to clear locally saved comments?')) {
+        comments = [];
+        saveComments();
+        renderComments();
+      }
+    }
+
+    function renderComments() {
+      const list = document.getElementById('comment-list');
+      const countEl = document.getElementById('comment-count');
+      countEl.textContent = `${comments.length} comment${comments.length !== 1 ? 's' : ''} saved`;
+      
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-secondary);">No comments saved on this device yet.</p>`;
+        return;
+      }
+      list.innerHTML = comments.map(c => `
+        <div class="p-3 rounded-xl" style="background-color: var(--bg-input); border: 1px solid var(--border-main);">
+          <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold">${escapeHtml(c.name)}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-blue-bg); color: var(--accent-blue);">${escapeHtml(c.group)}</span>
+            </div>
+            <span class="text-[10px]" style="color: var(--text-secondary);">${escapeHtml(c.timestamp)}</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Initialize
+    loadComments();
+    renderComments();
+    
+    // Pre-load voices for TTS (some browsers need this)
+    window.speechSynthesis.onvoiceschanged = function() {
+      window.speechSynthesis.getVoices();
+    };
+  </script>
+</body>
+</html>
